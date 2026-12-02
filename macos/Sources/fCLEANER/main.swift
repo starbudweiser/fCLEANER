@@ -100,7 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.title = L("fCLEANER – Nettoyeur d'instance")
         model.retranslate()
         buildMenu()
-        UpdateEngine.shared.insertMenuItem()
+        UpdateEngine.shared.installAppMenuItem()
     }
 
     @objc func showAbout(_ sender: Any?) { About.show() }
