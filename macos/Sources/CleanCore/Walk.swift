@@ -83,15 +83,39 @@ public func treeSize(_ path: String) -> Int64 {
 
 /// Parcours descendant : un dossier parasite est retenu en bloc et n'est pas exploré,
 /// ses fichiers ne sont donc ni comptés ni supprimés deux fois.
-public func scan(_ target: String, isCancelled: () -> Bool = { false }) -> ScanResult {
+/// Nombre d'entrées (fichiers et dossiers) que `scan` va examiner, pour calculer le pourcentage d'avancement.
+/// `progress` reçoit le décompte courant ; un dossier parasite compte pour une entrée (son contenu n'est pas exploré).
+public func countEntries(_ target: String, isCancelled: () -> Bool = { false }, progress: (Int) -> Void = { _ in }) -> Int {
+    var total = 0
+    walk(target) { _, dirs, files in
+        if isCancelled() { return false }
+        total += dirs.count + files.count
+        progress(total)
+        dirs = dirs.filter { !Patterns.matchesDir($0) }
+        return true
+    }
+    return total
+}
+
+/// Avancement de l'analyse : entrées examinées, fichiers et dossiers retenus, taille cumulée.
+public struct ScanProgress: Sendable {
+    public var seen = 0, files = 0, dirs = 0
+    public var bytes: Int64 = 0
+}
+
+public func scan(_ target: String, isCancelled: () -> Bool = { false }, progress: (ScanProgress) -> Void = { _ in }) -> ScanResult {
     var result = ScanResult()
+    var p = ScanProgress()
     result.walkErrors = walk(target) { root, dirs, files in
         if isCancelled() { return false }
+        p.seen += dirs.count + files.count
         var kept: [String] = []
         for d in dirs {
             if Patterns.matchesDir(d) {
                 let path = joinPath(root, d)
-                result.dirs.append(Item(path: path, size: treeSize(path)))
+                let size = treeSize(path)
+                result.dirs.append(Item(path: path, size: size))
+                p.dirs += 1; p.bytes += size
             } else {
                 kept.append(d)
             }
@@ -102,7 +126,9 @@ public func scan(_ target: String, isCancelled: () -> Bool = { false }) -> ScanR
             var st = stat()
             let size = lstat(path, &st) == 0 ? Int64(st.st_size) : 0
             result.files.append(Item(path: path, size: size))
+            p.files += 1; p.bytes += size
         }
+        progress(p)
         return true
     }
     return result

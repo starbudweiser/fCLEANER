@@ -59,10 +59,10 @@
   "Annulla",
   "Cancelar"
  ],
- "📋 Éléments ciblés par la purge": [
-  "📋 Items targeted by the purge",
-  "📋 Elementi presi di mira dalla pulizia",
-  "📋 Elementos objetivo de la purga"
+ "Éléments ciblés par la purge": [
+  "Items targeted by the purge",
+  "Elementi presi di mira dalla pulizia",
+  "Elementos objetivo de la purga"
  ],
  "Fermer": [
   "Close",
@@ -94,10 +94,10 @@
   "Pulizia completata",
   "Purga completada"
  ],
- "📁 Dossier sélectionné : ": [
-  "📁 Selected folder: ",
-  "📁 Cartella selezionata: ",
-  "📁 Carpeta seleccionada: "
+ "Dossier sélectionné : ": [
+  "Selected folder: ",
+  "Cartella selezionata: ",
+  "Carpeta seleccionada: "
  ],
  "Traitement en cours ({mode})…": [
   "Processing ({mode})…",
@@ -139,10 +139,10 @@
   "Rilevati: {files} file, {dirs} cartella/e, {size}",
   "Detectados: {files} archivo(s), {dirs} carpeta(s), {size}"
  ],
- "⚠ {count} dossier(s) illisible(s) ignoré(s).": [
-  "⚠ {count} unreadable folder(s) skipped.",
-  "⚠ {count} cartella/e illeggibile/i ignorata/e.",
-  "⚠ {count} carpeta(s) ilegible(s) omitida(s)."
+ "{count} dossier(s) illisible(s) ignoré(s).": [
+  "{count} unreadable folder(s) skipped.",
+  "{count} cartella/e illeggibile/i ignorata/e.",
+  "{count} carpeta(s) ilegible(s) omitida(s)."
  ],
  "[SUPPRIMÉ]": [
   "[DELETED]",
@@ -468,5 +468,70 @@
   "{n} bytes",
   "{n} byte",
   "{n} bytes"
+ ],
+ "Interrompre": [
+  "Stop",
+  "Interrompi",
+  "Interrumpir"
+ ],
+ "Interrompu. Aucune modification.": [
+  "Stopped. Nothing was changed.",
+  "Interrotto. Nessuna modifica.",
+  "Interrumpido. Sin cambios."
+ ],
+ "Purge interrompue : {files} fichier(s) et {dirs} dossier(s) supprimés.": [
+  "Purge stopped: {files} file(s) and {dirs} folder(s) deleted.",
+  "Pulizia interrotta: {files} file e {dirs} cartella/e eliminati.",
+  "Purga interrumpida: {files} archivo(s) y {dirs} carpeta(s) eliminados."
+ ],
+ "Comptage des éléments…": [
+  "Counting items…",
+  "Conteggio degli elementi…",
+  "Contando elementos…"
+ ],
+ "Analyse du dossier…": [
+  "Scanning the folder…",
+  "Analisi della cartella…",
+  "Analizando la carpeta…"
+ ],
+ "Suppression en cours…": [
+  "Deleting…",
+  "Eliminazione in corso…",
+  "Eliminando…"
+ ],
+ "Analyse terminée": [
+  "Scan complete",
+  "Analisi completata",
+  "Análisis terminado"
+ ],
+ "{seen} éléments comptés": [
+  "{seen} items counted",
+  "{seen} elementi contati",
+  "{seen} elementos contados"
+ ],
+ "{done} / {total} éléments": [
+  "{done} / {total} items",
+  "{done} / {total} elementi",
+  "{done} / {total} elementos"
+ ],
+ "{files} fichier(s)": [
+  "{files} file(s)",
+  "{files} file",
+  "{files} archivo(s)"
+ ],
+ "{dirs} dossier(s)": [
+  "{dirs} folder(s)",
+  "{dirs} cartella/e",
+  "{dirs} carpeta(s)"
+ ],
+ "{size} à récupérer": [
+  "{size} to recover",
+  "{size} da recuperare",
+  "{size} por recuperar"
+ ],
+ "Durée : {seconds} s": [
+  "Duration: {seconds} s",
+  "Durata: {seconds} s",
+  "Duración: {seconds} s"
  ]
 }

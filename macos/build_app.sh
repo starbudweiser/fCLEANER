@@ -9,7 +9,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 OUT_DIR="${1:-$ROOT}"
 APP_NAME="fCLEANER"
 BUNDLE_ID="fCLEANER"  # inchangé d'une version à l'autre : macOS garde les autorisations
-VERSION="2.0.2"
+VERSION="2.1.0"
 ICON="$ROOT/assets/icon.icns"
 APP="$OUT_DIR/$APP_NAME.app"
 

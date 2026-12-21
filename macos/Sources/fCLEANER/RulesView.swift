@@ -66,7 +66,7 @@ struct RulesView: View {
     var close: () -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: Socle.M.space3) {
-            Text(L("📋 Éléments ciblés par la purge")).socle(Socle.T.heading).foregroundStyle(Socle.C.textStrong)
+            Text(L("Éléments ciblés par la purge")).socle(Socle.T.heading).foregroundStyle(Socle.C.textStrong)
             ScrollView {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(ruleSections, id: \.title) { section in

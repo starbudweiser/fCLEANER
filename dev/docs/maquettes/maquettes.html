@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>fCLEANER – maquettes : barre de progression</title>
+<style>
+/* Socle — généré depuis tokens.json (thème sombre par défaut, clair via data-theme="light" ou préférence système) */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131316;
+  --bg-sunken: #0c0c0e;
+  --bg-inset: #101013;
+  --surface: #1c1c1f;
+  --surface-raised: #232327;
+  --surface-hover: #2c2c31;
+  --surface-selected: #35353a;
+  --control: #2c2c31;
+  --control-hover: #38383e;
+  --control-pressed: #232327;
+  --control-strong: #404046;
+  --border: #303035;
+  --border-strong: #404046;
+  --border-subtle: #26262a;
+  --border-control: #7a7a82;
+  --text-strong: #f3ead8;
+  --text: #e4dccb;
+  --text-muted: #a29c90;
+  --text-subtle: #8a8a92;
+  --text-disabled: #636368;
+  --accent: #0a84ff;
+  --on-accent: #041a33;
+  --accent-fill: #0369a1;
+  --accent-fill-hover: #075985;
+  --accent-fill-pressed: #0c4a6e;
+  --on-accent-fill: #f3ead8;
+  --accent-text: #409cff;
+  --action: #fbbf24;
+  --action-hover: #f59e0b;
+  --action-pressed: #d97706;
+  --on-action: #1a1a1a;
+  --success: #30d158;
+  --success-bg: #14391f;
+  --success-border: #22c55e;
+  --success-soft: #86efac;
+  --warning: #ff9f0a;
+  --warning-bg: #3f2a0c;
+  --warning-border: #f59e0b;
+  --warning-soft: #fde68a;
+  --danger: #ff453a;
+  --danger-bg: #4a1c1c;
+  --danger-border: #ef4444;
+  --danger-soft: #fecaca;
+  --danger-fill: #923535;
+  --info-border: #409cff;
+  --info-soft: #bae6fd;
+  --bubble-help: #0ea5e9;
+  --bubble-tip: #22c55e;
+  --bubble-warning: #fbbf24;
+  --bubble-danger: #ef4444;
+  --bubble-ai: #f59e0b;
+  --on-bubble: #1a1a1a;
+  --bubble-icon: #262626;
+  --focus-ring: #409cff;
+  --scrim: rgba(0, 0, 0, 0.75);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ece3d0;
+  --bg-sunken: #e6dcc4;
+  --bg-inset: #efe7d3;
+  --surface: #f7f1e3;
+  --surface-raised: #f7f1e3;
+  --surface-hover: #e6dbc0;
+  --surface-selected: #dbcdae;
+  --control: #e1d6bd;
+  --control-hover: #d8cbae;
+  --control-pressed: #cdbf9f;
+  --control-strong: #d3c5a4;
+  --border: #d6c9ab;
+  --border-strong: #c0b08c;
+  --border-subtle: #e3d9c1;
+  --border-control: #857859;
+  --text-strong: #1c180e;
+  --text: #2b2619;
+  --text-muted: #5c533d;
+  --text-subtle: #5f553e;
+  --text-disabled: #a89d82;
+  --accent: #0369a1;
+  --on-accent: #ffffff;
+  --accent-fill: #0369a1;
+  --accent-fill-hover: #075985;
+  --accent-fill-pressed: #0c4a6e;
+  --on-accent-fill: #ffffff;
+  --accent-text: #035a87;
+  --action: #fbbf24;
+  --action-hover: #f59e0b;
+  --action-pressed: #d97706;
+  --on-action: #1a1a1a;
+  --success: #276038;
+  --success-bg: #d9e6c9;
+  --success-border: #3f8f5a;
+  --success-soft: #1f4a2c;
+  --warning: #764b06;
+  --warning-bg: #f3e0b4;
+  --warning-border: #a86f1a;
+  --warning-soft: #5e3a05;
+  --danger: #9e2c1b;
+  --danger-bg: #f2d5c8;
+  --danger-border: #c0392b;
+  --danger-soft: #6e1e12;
+  --danger-fill: #e39a8c;
+  --info-border: #0369a1;
+  --info-soft: #0c4a6e;
+  --bubble-help: #0ea5e9;
+  --bubble-tip: #22c55e;
+  --bubble-warning: #fbbf24;
+  --bubble-danger: #ef4444;
+  --bubble-ai: #f59e0b;
+  --on-bubble: #1a1a1a;
+  --bubble-icon: #262626;
+  --focus-ring: #035a87;
+  --scrim: rgba(43, 38, 25, 0.45);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #ece3d0;
+    --bg-sunken: #e6dcc4;
+    --bg-inset: #efe7d3;
+    --surface: #f7f1e3;
+    --surface-raised: #f7f1e3;
+    --surface-hover: #e6dbc0;
+    --surface-selected: #dbcdae;
+    --control: #e1d6bd;
+    --control-hover: #d8cbae;
+    --control-pressed: #cdbf9f;
+    --control-strong: #d3c5a4;
+    --border: #d6c9ab;
+    --border-strong: #c0b08c;
+    --border-subtle: #e3d9c1;
+    --border-control: #857859;
+    --text-strong: #1c180e;
+    --text: #2b2619;
+    --text-muted: #5c533d;
+    --text-subtle: #5f553e;
+    --text-disabled: #a89d82;
+    --accent: #0369a1;
+    --on-accent: #ffffff;
+    --accent-fill: #0369a1;
+    --accent-fill-hover: #075985;
+    --accent-fill-pressed: #0c4a6e;
+    --on-accent-fill: #ffffff;
+    --accent-text: #035a87;
+    --action: #fbbf24;
+    --action-hover: #f59e0b;
+    --action-pressed: #d97706;
+    --on-action: #1a1a1a;
+    --success: #276038;
+    --success-bg: #d9e6c9;
+    --success-border: #3f8f5a;
+    --success-soft: #1f4a2c;
+    --warning: #764b06;
+    --warning-bg: #f3e0b4;
+    --warning-border: #a86f1a;
+    --warning-soft: #5e3a05;
+    --danger: #9e2c1b;
+    --danger-bg: #f2d5c8;
+    --danger-border: #c0392b;
+    --danger-soft: #6e1e12;
+    --danger-fill: #e39a8c;
+    --info-border: #0369a1;
+    --info-soft: #0c4a6e;
+  --bubble-help: #0ea5e9;
+  --bubble-tip: #22c55e;
+  --bubble-warning: #fbbf24;
+  --bubble-danger: #ef4444;
+  --bubble-ai: #f59e0b;
+  --on-bubble: #1a1a1a;
+  --bubble-icon: #262626;
+    --focus-ring: #035a87;
+    --scrim: rgba(43, 38, 25, 0.45);
+  }
+}
+:root {
+  --space-1: 4px;
+  --space-1\.5: 6px;
+  --space-2: 8px;
+  --space-2\.5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 4px;
+  --radius-field: 0px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  --size-bar: 40px;
+  --size-control: 32px;
+  --size-control-lg: 36px;
+  --size-cta: 56px;
+  --size-choice: 16px;
+  --size-scrollbar: 8px;
+  --size-sidebar-min: 200px;
+  --size-splash-width: 500px;
+  --size-splash-height: 190px;
+  --size-splash-title: 40px;
+  --opacity-disabled: 0.4;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-sunken);color:var(--text);font:13px/20px var(--font-sans,-apple-system,system-ui,sans-serif)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--surface-raised);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.top h1{font-size:14px;margin:0;flex:1;color:var(--text-strong);min-width:240px}
+.seg{display:flex;gap:2px;padding:2px;background:var(--bg-sunken);border:1px solid var(--border);border-radius:var(--radius-md)}
+.seg button{height:24px;padding:0 10px;border:0;border-radius:var(--radius);background:transparent;color:var(--text-muted);font:500 12px var(--font-sans,inherit);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--control);color:var(--text-strong)}
+.lab{color:var(--text-muted);font-size:12px}
+.wrap{padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.note{max-width:760px;color:var(--text-muted);font-size:12px;line-height:18px;text-align:center;margin:0}
+.note b{color:var(--text-strong)}
+.win{width:760px;height:540px;background:var(--bg);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tb{height:36px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--surface-raised);border-bottom:1px solid var(--border);color:var(--text-muted);font-size:12px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--control-strong)}
+.tb b{color:var(--text-strong);font-weight:600}.tb b span{color:#f59e0b}
+.root{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px}
+.p{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px}
+.p.r{background:var(--surface-raised)}
+.hd h2{margin:0;font:700 16px/24px var(--font-sans,inherit);letter-spacing:.025em;color:var(--text-strong)}
+.hd p{margin:4px 0 0;color:var(--text-muted)}
+.hd{display:flex;align-items:center;gap:12px}.hd>div:first-child{flex:1}
+.lang{display:flex;gap:2px;padding:2px;background:var(--bg-sunken);border:1px solid var(--border);border-radius:var(--radius-md)}
+.lang i{font-style:normal;height:24px;padding:0 8px;border-radius:var(--radius);color:var(--text-muted);font-weight:500;line-height:24px}.lang i.on{background:var(--control);color:var(--text-strong)}
+.path{display:flex;gap:8px}
+.in{flex:1;height:32px;padding:0 10px;line-height:30px;background:var(--bg-sunken);border:1px solid var(--border-control);border-radius:var(--radius);color:var(--text-strong);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.btn{height:32px;padding:0 12px;border:1px solid var(--control);border-radius:var(--radius);background:var(--control);color:var(--text-strong);font:500 12px var(--font-sans,inherit);white-space:nowrap;cursor:default}
+.btn.t{background:var(--control-strong);border-color:var(--control-strong)}
+.btn.pri{height:36px;padding:0 16px;background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent-fill);font-weight:700;letter-spacing:.025em}
+.btn[disabled]{color:var(--text-disabled)}
+.con{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.con h3{margin:0;font:700 14px/20px var(--font-sans,inherit);letter-spacing:.025em;color:var(--text-strong)}
+.log{flex:1;min-height:0;overflow:hidden;padding:8px;background:var(--bg-sunken);border:1px solid var(--border-control);border-radius:var(--radius);color:var(--text-muted);font:11px/16px var(--font-mono,ui-monospace,monospace)}
+.log .h{color:var(--accent-text);font-weight:700}.log .ok{color:var(--success)}.log .pa{color:var(--accent-text)}.log .w{color:var(--warning)}
+.act{display:flex;align-items:center;gap:8px}
+.st{flex:1;color:var(--text-muted)}.st.ok{color:var(--success)}
+.bar{height:8px;border-radius:4px;background:var(--bg-sunken);border:1px solid var(--border-control);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent-fill);border-radius:3px;transition:width .2s linear}
+.bar.done>i{background:var(--success-border)}
+.bar.thin{height:4px;border:0;border-radius:0;flex:none}.bar.thin>i{border-radius:0}
+.pct{font:700 24px/28px var(--font-sans,inherit);color:var(--text-strong);font-variant-numeric:tabular-nums;min-width:68px}
+.pct.s{font-size:12px;line-height:16px;min-width:36px;text-align:right}
+.row{display:flex;align-items:center;gap:12px}
+.meta{display:flex;gap:16px;color:var(--text-muted);font-variant-numeric:tabular-nums;margin-top:10px}.meta b{color:var(--text-strong);font-weight:600}
+.col{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.lbl{display:flex;justify-content:space-between;gap:12px;color:var(--text-muted)}
+.lbl em{font-style:normal;color:var(--text-strong);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+html{--rd:16px}
+[data-design=mat] .p{border-color:transparent}
+[data-design=mat] .win{box-shadow:none}
+[data-design=round]{--radius:calc(var(--rd)*.6);--radius-md:var(--rd)}
+[data-design=round] .p{border-color:transparent}
+[data-design=round] .bar,[data-design=round] .bar>i{border-radius:999px}
+[data-design=round] .win{border-radius:calc(var(--rd)*1.2)}
+[data-design=round] .btn{border-radius:999px}
+[data-design=round] .in{border-radius:calc(var(--rd)*.7)}
+.pct{font-size:20px;line-height:24px;min-width:56px}
+.specs{width:760px;display:grid;grid-template-columns:1fr;gap:12px}
+.specs h4{margin:0 0 8px;font:700 14px/20px var(--font-sans,inherit);color:var(--text-strong)}
+.specs table{width:100%;border-collapse:collapse;font-size:12px}
+.specs th{text-align:left;color:var(--text-muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--border)}
+.specs td{padding:6px 8px;border-bottom:1px solid var(--border-subtle,var(--border));color:var(--text);vertical-align:middle}
+.specs td:first-child{color:var(--text-strong);white-space:nowrap}
+.specs .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#rdw{display:none;align-items:center;gap:6px}
+#rdw input{width:90px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>fCLEANER — barre de progression avec pourcentage</h1>
+  <span class="lab">Design</span>
+  <div class="seg" id="ds"><button data-d="socle" aria-pressed="true">Socle standard</button><button data-d="mat">Flat Mat</button><button data-d="round">Flat Round</button></div>
+  <span id="rdw"><span class="lab">Arrondi</span><input type="range" id="rd" min="4" max="28" value="16"></span>
+  <span class="lab">Variante</span>
+  <div class="seg" id="vs"><button data-v="A" aria-pressed="true">A · Pied de fenêtre</button><button data-v="B">B · Panneau dédié</button><button data-v="C">C · Filet fin</button></div>
+  <span class="lab">État</span>
+  <div class="seg" id="ss"><button data-s="idle">Prêt</button><button data-s="run" aria-pressed="true">En cours</button><button data-s="done">Terminé</button><button data-s="play">▶ Simuler</button></div>
+  <span class="lab">Thème</span>
+  <div class="seg" id="ts"><button data-t="dark" aria-pressed="true">Sombre</button><button data-t="light">Sable</button></div>
+</div>
+<div class="wrap">
+  <p class="note" id="desc"></p>
+  <div class="win">
+    <div class="tb"><div class="dots"><i></i><i></i><i></i></div><b><span>f</span>CLEANER</b></div>
+    <div class="root">
+      <section class="p r hd"><div><h2>Nettoyeur d'instance</h2><p>Analysez, puis purgez les fichiers résiduels de votre instance.</p></div><div class="lang"><i class="on">FR</i><i>EN</i><i>IT</i><i>ES</i></div></section>
+      <section class="p path"><div class="in">/Volumes/SKYRIM/MODS/Instances/Skyrim SE – Nolvus</div><button class="btn" id="b-browse">Choisir un dossier</button></section>
+      <section class="p r" id="pnlB" hidden>
+        <div class="row">
+          <div class="pct" id="pctB">0 %</div>
+          <div class="col">
+            <div class="lbl"><span id="stepB"></span><em id="cntB"></em></div>
+            <div class="bar" id="barB"><i></i></div>
+          </div>
+        </div>
+        <div class="meta" id="metaB"></div>
+      </section>
+      <div class="bar thin" id="barC" hidden style="margin:-6px 0"><i></i></div>
+      <section class="p con">
+        <h3>Journal</h3>
+        <div class="log" id="log"></div>
+      </section>
+      <section class="p act">
+        <div class="col" id="stA" hidden>
+          <div class="lbl"><span id="stepA"></span><em id="cntA"></em></div>
+          <div class="row" style="gap:8px"><div class="bar" id="barA" style="flex:1"><i></i></div><div class="pct s" id="pctA">0 %</div></div>
+        </div>
+        <span class="st" id="st"></span>
+        <button class="btn t" id="b-rules">Règles de filtrage</button>
+        <button class="btn" id="b-clean">Purger les résidus</button>
+        <button class="btn pri" id="b-scan">ANALYSER</button>
+      </section>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+  <div class="specs">
+    <section class="p"><h4>Typographie (police système SF, taille Socle × 1,1 dans l'appli)</h4>
+      <table><thead><tr><th>Rôle</th><th>Socle</th><th>Rendu</th><th>Style</th><th>Utilisé pour</th></tr></thead><tbody id="tt"></tbody></table></section>
+    <section class="p"><h4>Dimensions</h4>
+      <table><thead><tr><th>Élément</th><th>Valeur</th><th>Jeton Socle</th></tr></thead><tbody id="td"></tbody></table></section>
+  </div>
+</div>
+<script>
+const D={
+ A:["<b>A · Pied de fenêtre.</b> La barre et le pourcentage prennent la place du texte d'état, à gauche des boutons. Le journal garde toute sa hauteur. Le plus discret.",
+    "Pendant l'analyse, ANALYSER devient « Interrompre » (bouton neutre) : il reste un seul bouton principal."],
+ B:["<b>B · Panneau dédié.</b> Un panneau de progression entre le dossier et le journal : gros pourcentage, barre, étape en cours, compteurs en direct. Le plus lisible, mais il prend 88 px au journal.",
+    "Le panneau apparaît au lancement et reste affiché avec le bilan à la fin."],
+ C:["<b>C · Filet fin.</b> Un filet de 4 px sous le champ du dossier (comme le trait de chargement de Socle) et le pourcentage dans la ligne d'état. Le plus léger, le moins explicite.",
+    "Le pourcentage se lit dans la ligne d'état : « Analyse… 42 % · 1 243 éléments »."]
+};
+const LOG=[["h","=== ANALYSE DU DOSSIER ==="],["pa","mods/Frostfall/meta.ini.bak"],["pa","mods/SkyUI/SkyUI_SE - copy.esp"],["w","Dossier parasite : .mohidden"],["pa","profiles/Default/modlist.txt.bak"],["pa","mods/RaceMenu/Thumbs.db"],["pa","downloads/Cleaned - copia.7z"],["pa","mods/CBBE/.vortex_backup"]];
+const TOTAL=2960;
+const TY=[["Titre d'écran",16,"700 · +0,025 em","heading","Nettoyeur d'instance"],["Pourcentage",20,"700 · chiffres alignés","stat","42 %"],["Titre de panneau",14,"700 · +0,025 em","title","Journal"],["Texte courant",12,"400","body","Description, état, compteurs"],["Libellé d'étape",12,"500","label","Analyse du dossier…"],["Bouton",12,"500","button","Choisir un dossier, Interrompre"],["Bouton principal",12,"700 · +0,025 em","button-flow","ANALYSER"],["Journal",11,"400 · mono","mono-sm","Lignes du journal"]];
+const DM=[["Fenêtre","920 × 640 (min. 760 × 520)","—"],["Bandeau de titre","36 px","size-bar (40) adapté"],["Marge de fenêtre et écart entre panneaux","12 px","space-3"],["Padding d'un panneau","12 px","space-3"],["Rayon d'un panneau","6 px","radius-md"],["Rayon des contrôles","4 px","radius"],["Champ et boutons","32 px de haut","size-control"],["Bouton principal","36 px de haut","size-control-lg"],["Panneau de progression","<span id=ph>—</span>","padding 12 + contenu"],["Barre de progression","8 px de haut, 4 px de rayon","—"],["Écarts dans le panneau","12 px (pourcentage ↔ barre), 10 px (compteurs)","space-3, space-2.5"]];
+function specs(){
+ $("tt").innerHTML=TY.map(r=>`<tr><td>${r[0]}</td><td class=num>${r[1]} px</td><td class=num>${(r[1]*1.1).toFixed(1).replace(".",",")} px</td><td>${r[2]}</td><td>${r[4]}</td></tr>`).join("");
+ $("td").innerHTML=DM.map(r=>`<tr><td>${r[0]}</td><td class=num>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+let dsg="socle";
+let v="A",s="run",th="dark",p=42,tm=null;
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString("fr-FR");
+function render(){
+  const pct=s==="idle"?0:s==="done"?100:Math.round(p);
+  const seen=Math.round(TOTAL*pct/100),f=Math.round(pct*.12),d=Math.round(pct*.03),mo=(pct*.058).toFixed(1).replace(".",",");
+  const run=s==="run"||s==="play",done=s==="done",idle=s==="idle";
+  const step=done?"Analyse terminée":"Analyse du dossier…";
+  const cnt=idle?"":fmt(seen)+" / "+fmt(TOTAL)+" éléments";
+  for(const k of["A","B"]){$("bar"+k).classList.toggle("done",done);$("bar"+k).firstElementChild.style.width=pct+"%";$("pct"+k).textContent=pct+" %";$("step"+k).textContent=step;$("cnt"+k).textContent=cnt}
+  $("barC").firstElementChild.style.width=pct+"%";$("barC").classList.toggle("done",done);
+  $("metaB").innerHTML=idle?"":`<span><b>${f}</b> fichiers</span><span><b>${d}</b> dossiers</span><span><b>${mo} Mo</b> récupérables</span><span>${run?"Reste ≈ "+Math.max(1,Math.round((100-pct)/9))+" s":"Durée : 11 s"}</span>`;
+  $("stA").hidden=!(v==="A"&&!idle);$("pnlB").hidden=!(v==="B"&&!idle);$("barC").hidden=!(v==="C"&&!idle);
+  const st=$("st");st.className="st";st.hidden=(v==="A"&&!idle);
+  if(idle)st.textContent="Prêt. Lancez une analyse pour commencer.";
+  else if(done){st.textContent=`Analyse terminée : ${f} fichiers et ${d} dossiers, ${mo} Mo.`;st.className="st ok"}
+  else st.textContent=`Analyse… ${pct} % · ${fmt(seen)} éléments`;
+  const sc=$("b-scan");sc.textContent=run?"Interrompre":"ANALYSER";sc.className="btn"+(run?"":" pri");
+  $("b-clean").disabled=!done;$("b-browse").disabled=run;
+  const n=idle?0:done?LOG.length:Math.max(1,Math.ceil(LOG.length*pct/100));
+  $("log").innerHTML=LOG.slice(0,n).map(l=>`<div class="${l[0]}">${l[1]}</div>`).join("")+(done?`<div class="ok">Analyse terminée : ${f} fichiers, ${d} dossiers.</div>`:"");
+  $("desc").innerHTML=D[v][0];$("note").textContent=D[v][1];
+  for(const b of document.querySelectorAll("#vs button"))b.setAttribute("aria-pressed",b.dataset.v===v);
+  for(const b of document.querySelectorAll("#ss button"))b.setAttribute("aria-pressed",b.dataset.s===s);
+  document.documentElement.dataset.theme=th;document.documentElement.dataset.design=dsg;$("rdw").style.display=dsg==="round"?"flex":"none";
+  for(const b of document.querySelectorAll("#ds button"))b.setAttribute("aria-pressed",b.dataset.d===dsg);
+  const pp=$("pnlB");if($("ph"))$("ph").textContent=pp&&!pp.hidden?Math.round(pp.getBoundingClientRect().height)+" px":"visible en variante B";
+  for(const b of document.querySelectorAll("#ts button"))b.setAttribute("aria-pressed",b.dataset.t===th);
+}
+function stop(){clearInterval(tm);tm=null}
+function setS(x){stop();s=x;p=x==="run"?42:x==="done"?100:0;
+  if(x==="play"){tm=setInterval(()=>{p+=1.6;if(p>=100){p=100;stop();s="done"}render()},90)}
+  render()}
+$("ds").onclick=e=>{if(e.target.dataset.d){dsg=e.target.dataset.d;render()}};
+$("rd").oninput=e=>{document.documentElement.style.setProperty("--rd",e.target.value+"px")};
+$("vs").onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;render()}};
+$("ss").onclick=e=>{if(e.target.dataset.s)setS(e.target.dataset.s)};
+$("ts").onclick=e=>{if(e.target.dataset.t){th=e.target.dataset.t;render()}};
+specs();setS("run");
+</script>
+</body>
+</html>

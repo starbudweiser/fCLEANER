@@ -20,6 +20,21 @@ public struct JobResult: Equatable, Sendable {
     public var dirs: Int
     public var errors: Int
     public var summary: String
+    public var cancelled = false
+}
+
+/// Avancement du travail pour la barre de progression : `fraction` de 0 à 1 (0 pendant le comptage), compteurs en direct.
+public struct JobProgress: Equatable, Sendable {
+    public enum Phase: Sendable { case counting, scanning, removing, done }
+    public var phase: Phase
+    public var fraction: Double
+    public var seen = 0, total = 0
+    public var files = 0, dirs = 0
+    public var bytes: Int64 = 0
+    public init(phase: Phase, fraction: Double, seen: Int = 0, total: Int = 0, files: Int = 0, dirs: Int = 0, bytes: Int64 = 0) {
+        self.phase = phase; self.fraction = fraction; self.seen = seen; self.total = total
+        self.files = files; self.dirs = dirs; self.bytes = bytes
+    }
 }
 
 /// Chemin relatif au dossier cible (comme os.path.relpath pour les chemins issus du parcours).
@@ -32,14 +47,27 @@ func relativePath(_ path: String, to target: String) -> String {
 
 /// Exécute le travail. `isCancelled` est consulté entre deux éléments ; `log` reçoit les lignes, `status` les messages d'état.
 public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { false },
-                   log: (LogLine) -> Void, status: (String) -> Void) -> JobResult {
+                   log: (LogLine) -> Void, status: (String) -> Void,
+                   progress: (JobProgress) -> Void = { _ in }) -> JobResult {
     let modeText = clean ? L("PURGE") : L("SIMULATION, aucune modification")
     status(L("Traitement en cours ({mode})…", ["mode": modeText]))
     log([Seg(L("Dossier :"), .accent, bold: true), Seg(" " + target)])
     log([Seg(L("Mode :"), .accent, bold: true), Seg(" " + modeText)])
 
-    let found = scan(target, isCancelled: isCancelled)
-    if found.walkErrors > 0 { log([Seg(L("⚠ {count} dossier(s) illisible(s) ignoré(s).", ["count": found.walkErrors]), .warning)]) }
+    // Comptage rapide d'abord : le total permet d'afficher un pourcentage. Une purge occupe la 1re moitié de la barre pour
+    // l'analyse et la 2e pour la suppression ; une analyse seule occupe toute la barre.
+    progress(JobProgress(phase: .counting, fraction: 0))
+    let entries = countEntries(target, isCancelled: isCancelled, progress: { progress(JobProgress(phase: .counting, fraction: 0, seen: $0)) })
+    let scanShare = clean ? 0.5 : 1.0
+    let found = scan(target, isCancelled: isCancelled, progress: { p in
+        let f = entries > 0 ? min(1, Double(p.seen) / Double(entries)) : 1
+        progress(JobProgress(phase: .scanning, fraction: f * scanShare, seen: p.seen, total: entries, files: p.files, dirs: p.dirs, bytes: p.bytes))
+    })
+    if isCancelled() {
+        log([]); log([Seg(L("Interrompu. Aucune modification."), .warning)])
+        return JobResult(clean: clean, files: 0, dirs: 0, errors: 0, summary: L("Interrompu. Aucune modification."), cancelled: true)
+    }
+    if found.walkErrors > 0 { log([Seg(L("{count} dossier(s) illisible(s) ignoré(s).", ["count": found.walkErrors]), .warning)]) }
 
     if found.files.isEmpty && found.dirs.isEmpty {
         log([])
@@ -55,9 +83,18 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
 
     let nbsp = "\u{00a0}\u{00a0}"
     var deletedFiles = 0, deletedDirs = 0, errors = 0
+    let items = found.files.count + found.dirs.count
+    var handled = 0
+    func advance() {
+        handled += 1
+        guard clean else { return }
+        progress(JobProgress(phase: .removing, fraction: 0.5 + 0.5 * Double(handled) / Double(items), seen: handled, total: items,
+                             files: deletedFiles, dirs: deletedDirs, bytes: total))
+    }
 
     for item in found.files {
         if isCancelled() { break }
+        defer { advance() }
         let rel = relativePath(item.path, to: target)
         if !clean {
             log([Seg(nbsp), Seg(L("[DÉTECTÉ]"), .warning), Seg(" \(rel) (\(formatSize(item.size)))")])
@@ -75,6 +112,7 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
 
     for item in found.dirs {
         if isCancelled() { break }
+        defer { advance() }
         let rel = relativePath(item.path, to: target)
         if !clean {
             log([Seg(nbsp), Seg(L("[DOSSIER DÉTECTÉ]"), .warning), Seg(" \(rel)/ (\(formatSize(item.size)))")])
@@ -91,6 +129,11 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
     }
 
     log([])
+    if clean && isCancelled() {
+        let summary = L("Purge interrompue : {files} fichier(s) et {dirs} dossier(s) supprimés.", ["files": deletedFiles, "dirs": deletedDirs])
+        log([Seg(summary, .warning)])
+        return JobResult(clean: true, files: deletedFiles, dirs: deletedDirs, errors: errors, summary: summary, cancelled: true)
+    }
     if clean {
         let summary = L("Purge terminée : {files} fichier(s) et {dirs} dossier(s) supprimés.", ["files": deletedFiles, "dirs": deletedDirs])
         log([Seg("✓ \(summary)", .success)])

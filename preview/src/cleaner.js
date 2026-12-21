@@ -114,7 +114,7 @@ function updateButtons() {
 function retranslateUi() {
   document.documentElement.lang = currentLang;
   $("wtitle").textContent = L("fCLEANER – Nettoyeur d'instance");
-  ui.title.textContent = "🧹 fCLEANER";
+  ui.title.textContent = "fCLEANER";
   ui.subtitle.textContent = L("Purge les résidus d'assemblage d'une instance ou d'une collection (MO2, Vortex, Nexus) : métadonnées, modgroups xEdit, caches système, sauvegardes (.BAK), doublons, documents bureautiques, sources graphiques (.PSD, .XCF, .PDN), lisez-moi et licences.");
   ui.path.placeholder = L("Choisissez le dossier assemblé ou la collection à nettoyer.");
   ui.browse.textContent = L("Choisir un dossier");
@@ -144,7 +144,7 @@ async function browseFolder() {
     ui.path.value = chosen;
     onPathChanged();
     ui.log.innerHTML = "";
-    appendLog(`${L("📁 Dossier sélectionné : ")}${span("is-path", esc(chosen))}`);
+    appendLog(`${L("Dossier sélectionné : ")}${span("is-path", esc(chosen))}`);
     setStatus(L("Dossier prêt. Lancez l'analyse."));
   }
 }
@@ -174,7 +174,7 @@ function showRulesDialog() {
   wrap.style.cssText = "display:flex;flex-direction:column;gap:12px;min-height:0;flex:1";
   const head = document.createElement("h2");
   head.className = "cl-rules-head";
-  head.textContent = L("📋 Éléments ciblés par la purge");
+  head.textContent = L("Éléments ciblés par la purge");
   const box = document.createElement("div");
   box.className = "cl-rules";
   box.attachShadow({ mode: "open" }).innerHTML = `<style>${RULES_CSS}</style>${L("\n            <h3>1. Caches et fichiers système</h3>\n            <ul>\n                <li><code>thumbs.db</code> (miniatures Windows)</li>\n                <li><code>desktop.ini</code> (réglages de dossier Windows)</li>\n                <li><code>.DS_Store</code> (métadonnées macOS)</li>\n            </ul>\n            <h3>2. Mod Organizer 2</h3>\n            <ul>\n                <li>Fichiers et dossiers masqués : <code>*.mohidden</code></li>\n            </ul>\n            <h3>3. xEdit (SSEEdit / FO4Edit)</h3>\n            <ul>\n                <li>Groupes de mods : <code>*.modgroups</code>, <code>modgroups.json</code></li>\n                <li>Dossiers : <code>modgroups/</code></li>\n            </ul>\n            <h3>4. Vortex et collections Nexus Mods</h3>\n            <ul>\n                <li>Déploiement : <code>vortex.deployment.json</code></li>\n                <li>Marqueurs : <code>folder_managed_by_vortex</code>, <code>__folder_managed_by_vortex</code></li>\n                <li>Sauvegardes : <code>ActiveMods.json.vortex_backup</code>, <code>Engine.log.vortex_backup</code>, <code>*.vortex_backup*</code></li>\n                <li>Liens symboliques résiduels : <code>*.vortex_lnk</code></li>\n                <li>Métadonnées Nexus : <code>collection.json</code>, <code>collection.meta</code>, <code>manifest.json</code></li>\n                <li>Dossiers temporaires : <code>__vortex_*</code>, <code>.vortex_staging/</code></li>\n            </ul>\n            <h3>5. Sauvegardes, temporaires et doublons</h3>\n            <ul>\n                <li>Sauvegardes : <code>*.bak</code>, <code>*.tmp</code>, <code>*.crdownload</code></li>\n                <li>Copies de fichiers : <code> - copy.*</code>, <code> - copie.*</code>, <code> - copia.*</code></li>\n                <li>Dossiers doublons : <code> - copy</code>, <code> - copie</code>, <code> - copia</code></li>\n            </ul>\n            <h3>6. Documents bureautiques</h3>\n            <ul>\n                <li>Traitements de texte : <code>*.doc</code>, <code>*.docx</code>, <code>*.rtf</code>, <code>*.odt</code></li>\n            </ul>\n            <h3>7. Sources graphiques et fichiers factices</h3>\n            <ul>\n                <li>Projets graphiques : <code>*.pdn</code>, <code>*.xcf</code>, <code>*.psd</code></li>\n                <li>Textures de test : <code>dummy texture.dds</code>, <code>faketexture.dds</code></li>\n            </ul>\n            <h3>8. Documentation et licences uniquement</h3>\n            <ul>\n                <li>Notices : <code>readme</code>, <code>read_me</code>, <code>lisezmoi</code>, <code>instructions</code>, <code>changelog</code> (.txt/.md)</li>\n                <li>Licences : <code>license</code>, <code>licence</code>, <code>eula</code>, <code>copying</code> (.txt/.md)</li>\n            </ul>\n            <p class=\"note\"><b>Protégé :</b> tous les autres fichiers <code>.txt</code> de configuration des mods sont conservés.</p>\n        ")}`;

@@ -2,6 +2,20 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.1.0
+
+**English**
+
+- Progress bar with a percentage while scanning or purging, with live counters (files, folders, size) and the duration at the end.
+- New "Stop" button to interrupt a scan or a purge cleanly. A stopped scan leaves nothing to purge.
+- Larger app name, vector icon instead of an emoji, flat panels, and a taller log area.
+
+**Français**
+
+- Barre de progression avec pourcentage pendant l'analyse et la purge, avec compteurs en direct (fichiers, dossiers, taille) et durée à la fin.
+- Nouveau bouton « Interrompre » pour arrêter proprement une analyse ou une purge. Une analyse interrompue ne laisse rien à purger.
+- Nom de l'appli plus grand, icône vectorielle à la place d'un emoji, panneaux plats et journal plus haut.
+
 ## 2.0.0
 
 **English**
