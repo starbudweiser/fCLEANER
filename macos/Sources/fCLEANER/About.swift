@@ -58,6 +58,7 @@ enum About {
             icon,
             nameLabel(),
             label(L("Version {v} ({b})", ["v": version, "b": build]), secondary: true),
+            label(Config.autoUpdate(Config.load()) ? L("Mises à jour automatiques : activées") : L("Mises à jour automatiques : désactivées"), secondary: true),
             label(L("Purge les résidus d'assemblage d'une instance ou d'une collection (MO2, Vortex, Nexus) : métadonnées, modgroups xEdit, caches système, sauvegardes (.BAK), doublons, documents bureautiques, sources graphiques (.PSD, .XCF, .PDN), lisez-moi et licences.")),
             label("Starbudweiser & Claude Code (Anthropic)", bold: true),
             label(L("Licence MIT. © 2026 Starbudweiser.")),
@@ -68,7 +69,8 @@ enum About {
         stack.alignment = .centerX
         stack.spacing = 12
         stack.setCustomSpacing(6, after: views[1])
-        stack.setCustomSpacing(18, after: views[2])
+        stack.setCustomSpacing(4, after: views[2])
+        stack.setCustomSpacing(18, after: views[3])
         stack.edgeInsets = NSEdgeInsets(top: 28, left: sideMargin, bottom: 28, right: sideMargin)
         stack.translatesAutoresizingMaskIntoConstraints = false
         stack.widthAnchor.constraint(equalToConstant: textWidth + 2 * sideMargin).isActive = true

@@ -223,10 +223,13 @@ body{margin:0;background:var(--bg-sunken);color:var(--text);font:13px/20px var(-
 .wrap{padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .note{max-width:760px;color:var(--text-muted);font-size:12px;line-height:18px;text-align:center;margin:0}
 .note b{color:var(--text-strong)}
-.win{width:760px;height:540px;background:var(--bg);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.tb{height:36px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--surface-raised);border-bottom:1px solid var(--border);color:var(--text-muted);font-size:12px}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--control-strong)}
-.tb b{color:var(--text-strong);font-weight:600}.tb b span{color:#f59e0b}
+.set{width:620px!important}.win{width:760px;height:600px;background:var(--bg);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tb{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surface-raised);border-bottom:1px solid var(--border);color:var(--text-muted)}
+.tb svg{margin-right:-1px;width:30px;height:30px;color:var(--accent-text);flex:none}
+.tb .nm{font:700 20px/24px var(--font-sans,inherit);letter-spacing:.025em}
+.pg{padding:4px 4px 0}.pg h2{margin:0;font:700 16px/24px var(--font-sans,inherit);letter-spacing:.025em;color:var(--text-strong)}.pg p{margin:4px 0 0;color:var(--text-muted);text-align:justify;hyphens:none}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%}.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tb .nm{color:var(--text-strong)}.tb .nm span{color:#d4a373}
 .root{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:12px}
 .p{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px}
 .p.r{background:var(--surface-raised)}
@@ -247,18 +250,30 @@ body{margin:0;background:var(--bg-sunken);color:var(--text);font:13px/20px var(-
 .log .h{color:var(--accent-text);font-weight:700}.log .ok{color:var(--success)}.log .pa{color:var(--accent-text)}.log .w{color:var(--warning)}
 .act{display:flex;align-items:center;gap:8px}
 .st{flex:1;color:var(--text-muted)}.st.ok{color:var(--success)}
-.bar{height:8px;border-radius:4px;background:var(--bg-sunken);border:1px solid var(--border-control);overflow:hidden}
-.bar>i{display:block;height:100%;width:0;background:var(--accent-fill);border-radius:3px;transition:width .2s linear}
+.bar{height:14px;border-radius:7px;background:var(--bg-sunken);border:1px solid var(--border-control);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent-fill);border-radius:7px;transition:width .2s linear}
 .bar.done>i{background:var(--success-border)}
 .bar.thin{height:4px;border:0;border-radius:0;flex:none}.bar.thin>i{border-radius:0}
 .pct{font:700 24px/28px var(--font-sans,inherit);color:var(--text-strong);font-variant-numeric:tabular-nums;min-width:68px}
-.pct.s{font-size:12px;line-height:16px;min-width:36px;text-align:right}
+.pct.big{font-size:36px;line-height:40px;width:122px;min-width:122px;text-align:center}.pct.s{font-size:12px;line-height:16px;min-width:36px;text-align:right}
 .row{display:flex;align-items:center;gap:12px}
 .meta{display:flex;gap:16px;color:var(--text-muted);font-variant-numeric:tabular-nums;margin-top:10px}.meta b{color:var(--text-strong);font-weight:600}
 .col{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .lbl{display:flex;justify-content:space-between;gap:12px;color:var(--text-muted)}
 .lbl em{font-style:normal;color:var(--text-strong);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("AtkinsonHyperlegibleNext.ttf")}
+.tb{position:relative;justify-content:center;gap:0}.tb .dots{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+.set{height:auto!important}
+.set .root{gap:12px}
+.card h4{margin:0 0 4px;font:700 14px/20px var(--font-sans,inherit);color:var(--text-strong);letter-spacing:.025em}
+.rw{display:flex;align-items:center;gap:12px;padding:10px 0}.rw+.rw{border-top:1px solid var(--border-subtle,var(--border))}
+.rw .l{flex:1;color:var(--text-strong)}.rw .l small{display:block;color:var(--text-muted);font-size:11px;line-height:16px}
+.sw{width:38px;height:22px;border-radius:11px;background:var(--control-strong);position:relative;cursor:pointer;flex:none;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--text-strong);transition:left .15s}
+.sw[aria-checked=true]{background:var(--accent-fill)}.sw[aria-checked=true]::after{left:19px;background:var(--on-accent-fill)}
+.win{font-family:var(--ff,var(--font-sans,-apple-system,system-ui,sans-serif))}
+.win *{font-family:inherit}.win .log{font-family:var(--font-mono,ui-monospace,monospace)}
 html{--rd:16px}
 [data-design=mat] .p{border-color:transparent}
 [data-design=mat] .win{box-shadow:none}
@@ -282,12 +297,14 @@ html{--rd:16px}
 </head>
 <body>
 <div class="top">
-  <h1>fCLEANER — barre de progression avec pourcentage</h1>
+  <h1>fCLEANER — bandeau centré et réglages (Flat Mat, variante B)</h1>
+  <span class="lab">Fenêtre</span>
+  <div class="seg" id="ws"><button data-w="main" aria-pressed="true">Principale</button><button data-w="set">Réglages</button></div>
   <span class="lab">Design</span>
-  <div class="seg" id="ds"><button data-d="socle" aria-pressed="true">Socle standard</button><button data-d="mat">Flat Mat</button><button data-d="round">Flat Round</button></div>
+  <div class="seg" id="ds"><button data-d="socle" >Socle standard</button><button data-d="mat" aria-pressed="true">Flat Mat</button><button data-d="round">Flat Round</button></div>
   <span id="rdw"><span class="lab">Arrondi</span><input type="range" id="rd" min="4" max="28" value="16"></span>
   <span class="lab">Variante</span>
-  <div class="seg" id="vs"><button data-v="A" aria-pressed="true">A · Pied de fenêtre</button><button data-v="B">B · Panneau dédié</button><button data-v="C">C · Filet fin</button></div>
+  <div class="seg" id="vs"><button data-v="A">A · Pied de fenêtre</button><button data-v="B" aria-pressed="true">B · Panneau dédié</button><button data-v="C">C · Filet fin</button></div>
   <span class="lab">État</span>
   <div class="seg" id="ss"><button data-s="idle">Prêt</button><button data-s="run" aria-pressed="true">En cours</button><button data-s="done">Terminé</button><button data-s="play">▶ Simuler</button></div>
   <span class="lab">Thème</span>
@@ -295,20 +312,20 @@ html{--rd:16px}
 </div>
 <div class="wrap">
   <p class="note" id="desc"></p>
-  <div class="win">
-    <div class="tb"><div class="dots"><i></i><i></i><i></i></div><b><span>f</span>CLEANER</b></div>
+  <div class="win" id="winMain">
+    <div class="tb"><div class="dots"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6zM17 12l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1zM16 3l.7 1.8 1.8.7-1.8.7L16 8l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span class="nm"><span>f</span>CLEANER</span></div>
     <div class="root">
-      <section class="p r hd"><div><h2>Nettoyeur d'instance</h2><p>Analysez, puis purgez les fichiers résiduels de votre instance.</p></div><div class="lang"><i class="on">FR</i><i>EN</i><i>IT</i><i>ES</i></div></section>
+      <section class="pg"><h2>Nettoyeur d'instance</h2><p>Purge les résidus d'assemblage d'une instance ou d'une collection (MO2, Vortex, Nexus) : métadonnées, modgroups xEdit, caches système, sauvegardes (.BAK), doublons, documents bureautiques, sources graphiques (.PSD, .XCF, .PDN), lisez-moi et licences.</p></section>
       <section class="p path"><div class="in">/Volumes/SKYRIM/MODS/Instances/Skyrim SE – Nolvus</div><button class="btn" id="b-browse">Choisir un dossier</button></section>
       <section class="p r" id="pnlB" hidden>
-        <div class="row">
-          <div class="pct" id="pctB">0 %</div>
-          <div class="col">
+        <div class="row" style="align-items:center;gap:12px">
+          <div class="pct big" id="pctB">0 %</div>
+          <div class="col" style="gap:8px">
             <div class="lbl"><span id="stepB"></span><em id="cntB"></em></div>
             <div class="bar" id="barB"><i></i></div>
+            <div class="meta" id="metaB" style="margin-top:0"></div>
           </div>
         </div>
-        <div class="meta" id="metaB"></div>
       </section>
       <div class="bar thin" id="barC" hidden style="margin:-6px 0"><i></i></div>
       <section class="p con">
@@ -327,6 +344,22 @@ html{--rd:16px}
       </section>
     </div>
   </div>
+  <div class="win set" id="winSet" hidden>
+    <div class="tb"><div class="dots"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6zM17 12l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1zM16 3l.7 1.8 1.8.7-1.8.7L16 8l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span class="nm">Réglages</span></div>
+    <div class="root">
+      <section class="p card"><h4>Apparence</h4>
+        <div class="rw"><div class="l">Thème<small>Sombre par défaut. Auto suit le réglage du Mac.</small></div><div class="seg" id="s-th"><button data-t="light">Clair</button><button data-t="dark">Sombre</button><button data-t="auto">Auto</button></div></div>
+        <div class="rw"><div class="l">Taille de l'interface<small>Toute la fenêtre grandit d'un bloc. ⌥ +, ⌥ −, ⌥ 0 au clavier.</small></div><div class="seg" id="s-zoom"><button data-z="0.9">90 %</button><button data-z="1">100 %</button><button data-z="1.15">115 %</button><button data-z="1.3">130 %</button><button data-z="1.5">150 %</button></div></div>
+      </section>
+      <section class="p card"><h4>Typographie</h4>
+        <div class="rw"><div class="l">Police très lisible<small>Atkinson Hyperlegible Next à la place de la police du système.</small></div><button class="sw" id="s-font" role="switch" aria-checked="false"></button></div>
+        <div class="rw"><div class="l">Taille du texte<small>Agrandit seulement les textes, en plus de la taille de l'interface.</small></div><div class="seg" id="s-ts"><button data-s="1">100 %</button><button data-s="1.15">115 %</button><button data-s="1.3">130 %</button><button data-s="1.5">150 %</button></div></div>
+      </section>
+      <section class="p card"><h4>Mises à jour</h4>
+        <div class="rw"><div class="l">Installer les mises à jour automatiquement<small>Recherche une fois par jour, jamais pendant un traitement.</small></div><button class="sw" id="s-upd" role="switch" aria-checked="true"></button></div>
+      </section>
+    </div>
+  </div>
   <p class="note" id="note"></p>
   <div class="specs">
     <section class="p"><h4>Typographie (police système SF, taille Socle × 1,1 dans l'appli)</h4>
@@ -340,20 +373,31 @@ const D={
  A:["<b>A · Pied de fenêtre.</b> La barre et le pourcentage prennent la place du texte d'état, à gauche des boutons. Le journal garde toute sa hauteur. Le plus discret.",
     "Pendant l'analyse, ANALYSER devient « Interrompre » (bouton neutre) : il reste un seul bouton principal."],
  B:["<b>B · Panneau dédié.</b> Un panneau de progression entre le dossier et le journal : gros pourcentage, barre, étape en cours, compteurs en direct. Le plus lisible, mais il prend 88 px au journal.",
-    "Le panneau apparaît au lancement et reste affiché avec le bilan à la fin."],
+    "Le panneau apparaît au lancement et reste affiché avec le bilan et la durée à la fin. Le pourcentage (36 pt) est centré sur les trois lignes."],
  C:["<b>C · Filet fin.</b> Un filet de 4 px sous le champ du dossier (comme le trait de chargement de Socle) et le pourcentage dans la ligne d'état. Le plus léger, le moins explicite.",
-    "Le pourcentage se lit dans la ligne d'état : « Analyse… 42 % · 1 243 éléments »."]
+    "Le pourcentage se lit dans le filet ; la ligne d'état garde le texte du traitement."]
 };
 const LOG=[["h","=== ANALYSE DU DOSSIER ==="],["pa","mods/Frostfall/meta.ini.bak"],["pa","mods/SkyUI/SkyUI_SE - copy.esp"],["w","Dossier parasite : .mohidden"],["pa","profiles/Default/modlist.txt.bak"],["pa","mods/RaceMenu/Thumbs.db"],["pa","downloads/Cleaned - copia.7z"],["pa","mods/CBBE/.vortex_backup"]];
 const TOTAL=2960;
-const TY=[["Titre d'écran",16,"700 · +0,025 em","heading","Nettoyeur d'instance"],["Pourcentage",20,"700 · chiffres alignés","stat","42 %"],["Titre de panneau",14,"700 · +0,025 em","title","Journal"],["Texte courant",12,"400","body","Description, état, compteurs"],["Libellé d'étape",12,"500","label","Analyse du dossier…"],["Bouton",12,"500","button","Choisir un dossier, Interrompre"],["Bouton principal",12,"700 · +0,025 em","button-flow","ANALYSER"],["Journal",11,"400 · mono","mono-sm","Lignes du journal"]];
-const DM=[["Fenêtre","920 × 640 (min. 760 × 520)","—"],["Bandeau de titre","36 px","size-bar (40) adapté"],["Marge de fenêtre et écart entre panneaux","12 px","space-3"],["Padding d'un panneau","12 px","space-3"],["Rayon d'un panneau","6 px","radius-md"],["Rayon des contrôles","4 px","radius"],["Champ et boutons","32 px de haut","size-control"],["Bouton principal","36 px de haut","size-control-lg"],["Panneau de progression","<span id=ph>—</span>","padding 12 + contenu"],["Barre de progression","8 px de haut, 4 px de rayon","—"],["Écarts dans le panneau","12 px (pourcentage ↔ barre), 10 px (compteurs)","space-3, space-2.5"]];
+const TY=[["Nom de l'appli (bandeau)",20,"700 · +0,025 em","display","fCLEANER"],["Titre d'écran",16,"700 · +0,025 em","heading","Nettoyeur d'instance"],["Pourcentage",36,"700 · chiffres alignés","display+","42 %"],["Titre de panneau",14,"700 · +0,025 em","title","Journal"],["Texte courant",12,"400","body","Description, état, compteurs"],["Libellé d'étape",12,"500","label","Analyse du dossier…"],["Bouton",12,"500","button","Choisir un dossier, Interrompre"],["Bouton principal",12,"700 · +0,025 em","button-flow","ANALYSER"],["Journal",11,"400 · mono","mono-sm","Lignes du journal"]];
+const DM=[["Fenêtre de réglages (⌘, ou fCLEANER > Réglages…)","620 px de large, hauteur du contenu (≈ 572 px), non agrandie par la taille de l'interface","Socle « Réglages »"],["Fenêtre","920 × 760 (min. 760 × 640)","—"],["Menus : « Présentation » (Agrandir ⌥ +, Réduire ⌥ −, Taille réelle ⌥ 0)","taille suivante, précédente, 100 %","InterfaceZoom"],["Bandeau intégré (boutons de fenêtre + logo + nom)","52 px, filet bas 1 px, surface-raised","« Mix 2 » Socle"],["Logo : symbole vectoriel + nom","22 px + 20 px gras (avant : 28 pt)","display"],["Marge de fenêtre et écart entre panneaux","12 px","space-3"],["Padding d'un panneau","12 px","space-3"],["Rayon d'un panneau","6 px","radius-md"],["Rayon des contrôles","4 px","radius"],["Champ et boutons","32 px de haut","size-control"],["Bouton principal","36 px de haut","size-control-lg"],["Panneau de progression (pourcentage 36 pt centré sur les 3 lignes)","<span id=ph>—</span>","padding 12 + contenu"],["Barre de progression","14 px de haut, 7 px de rayon","—"],["Écarts dans le panneau","12 px (pourcentage ↔ barre), 10 px (compteurs)","space-3, space-2.5"]];
 function specs(){
  $("tt").innerHTML=TY.map(r=>`<tr><td>${r[0]}</td><td class=num>${r[1]} px</td><td class=num>${(r[1]*1.1).toFixed(1).replace(".",",")} px</td><td>${r[2]}</td><td>${r[4]}</td></tr>`).join("");
  $("td").innerHTML=DM.map(r=>`<tr><td>${r[0]}</td><td class=num>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
 }
-let dsg="socle";
-let v="A",s="run",th="dark",p=42,tm=null;
+let dsg="mat",wv="main",zoom=1,ts=1,rf=false,upd=true,tmode="dark";
+function look(){
+  for(const w of document.querySelectorAll(".win")){w.style.zoom=zoom;w.style.setProperty("--ff",rf?'"Atkinson Hyperlegible Next",system-ui,sans-serif':"")}
+  for(const e of document.querySelectorAll(".win *")){
+    if(!e.dataset.fs){e.dataset.fs=parseFloat(getComputedStyle(e).fontSize)}
+    if(e.tagName==="svg"||e.tagName==="path")continue;
+    e.style.fontSize=(e.dataset.fs*ts)+"px"}
+  $("winMain").hidden=wv!=="main";$("winSet").hidden=wv!=="set";
+  const on=(id,att,val)=>{for(const b of document.querySelectorAll("#"+id+" button"))b.setAttribute("aria-pressed",String(b.dataset[att])===String(val))};
+  on("s-th","t",tmode);on("s-zoom","z",zoom);on("s-ts","s",ts);on("ws","w",wv);
+  $("s-font").setAttribute("aria-checked",rf);$("s-upd").setAttribute("aria-checked",upd);
+}
+let v="B",s="run",th="dark",p=42,tm=null;
 const $=i=>document.getElementById(i);
 const fmt=n=>n.toLocaleString("fr-FR");
 function render(){
@@ -364,12 +408,12 @@ function render(){
   const cnt=idle?"":fmt(seen)+" / "+fmt(TOTAL)+" éléments";
   for(const k of["A","B"]){$("bar"+k).classList.toggle("done",done);$("bar"+k).firstElementChild.style.width=pct+"%";$("pct"+k).textContent=pct+" %";$("step"+k).textContent=step;$("cnt"+k).textContent=cnt}
   $("barC").firstElementChild.style.width=pct+"%";$("barC").classList.toggle("done",done);
-  $("metaB").innerHTML=idle?"":`<span><b>${f}</b> fichiers</span><span><b>${d}</b> dossiers</span><span><b>${mo} Mo</b> récupérables</span><span>${run?"Reste ≈ "+Math.max(1,Math.round((100-pct)/9))+" s":"Durée : 11 s"}</span>`;
+  $("metaB").innerHTML=idle?"":`<span><b>${f}</b> fichier(s)</span><span><b>${d}</b> dossier(s)</span><span><b>${mo} Mo</b> à récupérer</span>${done?"<span>Durée : 11 s</span>":""}`;
   $("stA").hidden=!(v==="A"&&!idle);$("pnlB").hidden=!(v==="B"&&!idle);$("barC").hidden=!(v==="C"&&!idle);
   const st=$("st");st.className="st";st.hidden=(v==="A"&&!idle);
   if(idle)st.textContent="Prêt. Lancez une analyse pour commencer.";
-  else if(done){st.textContent=`Analyse terminée : ${f} fichiers et ${d} dossiers, ${mo} Mo.`;st.className="st ok"}
-  else st.textContent=`Analyse… ${pct} % · ${fmt(seen)} éléments`;
+  else if(done){st.textContent=`Analyse terminée : ${f} fichier(s) et ${d} dossier(s) à purger.`}
+  else st.textContent="Traitement en cours (SIMULATION, aucune modification)…";
   const sc=$("b-scan");sc.textContent=run?"Interrompre":"ANALYSER";sc.className="btn"+(run?"":" pri");
   $("b-clean").disabled=!done;$("b-browse").disabled=run;
   const n=idle?0:done?LOG.length:Math.max(1,Math.ceil(LOG.length*pct/100));
@@ -377,7 +421,7 @@ function render(){
   $("desc").innerHTML=D[v][0];$("note").textContent=D[v][1];
   for(const b of document.querySelectorAll("#vs button"))b.setAttribute("aria-pressed",b.dataset.v===v);
   for(const b of document.querySelectorAll("#ss button"))b.setAttribute("aria-pressed",b.dataset.s===s);
-  document.documentElement.dataset.theme=th;document.documentElement.dataset.design=dsg;$("rdw").style.display=dsg==="round"?"flex":"none";
+  document.documentElement.dataset.theme=th;document.documentElement.dataset.design=dsg;look();$("rdw").style.display=dsg==="round"?"flex":"none";
   for(const b of document.querySelectorAll("#ds button"))b.setAttribute("aria-pressed",b.dataset.d===dsg);
   const pp=$("pnlB");if($("ph"))$("ph").textContent=pp&&!pp.hidden?Math.round(pp.getBoundingClientRect().height)+" px":"visible en variante B";
   for(const b of document.querySelectorAll("#ts button"))b.setAttribute("aria-pressed",b.dataset.t===th);
@@ -386,6 +430,12 @@ function stop(){clearInterval(tm);tm=null}
 function setS(x){stop();s=x;p=x==="run"?42:x==="done"?100:0;
   if(x==="play"){tm=setInterval(()=>{p+=1.6;if(p>=100){p=100;stop();s="done"}render()},90)}
   render()}
+$("ws").onclick=e=>{if(e.target.dataset.w){wv=e.target.dataset.w;render()}};
+$("s-th").onclick=e=>{const v=e.target.dataset.t;if(v){tmode=v;th=v==="light"?"light":"dark";render()}};
+$("s-zoom").onclick=e=>{if(e.target.dataset.z){zoom=+e.target.dataset.z;render()}};
+$("s-ts").onclick=e=>{if(e.target.dataset.s){ts=+e.target.dataset.s;render()}};
+$("s-font").onclick=()=>{rf=!rf;render()};
+$("s-upd").onclick=()=>{upd=!upd;render()};
 $("ds").onclick=e=>{if(e.target.dataset.d){dsg=e.target.dataset.d;render()}};
 $("rd").oninput=e=>{document.documentElement.style.setProperty("--rd",e.target.value+"px")};
 $("vs").onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;render()}};

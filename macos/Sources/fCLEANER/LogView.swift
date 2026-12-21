@@ -49,8 +49,8 @@ struct LogView: NSViewRepresentable {
             let (clear, lines) = store.take()
             if clear { tv.textStorage?.setAttributedString(NSAttributedString()) }
             guard !lines.isEmpty else { return }
-            let regular = Socle.T.monoSm.nsFont
-            let bold = NSFont.monospacedSystemFont(ofSize: regular.pointSize, weight: .bold)
+            let regular = Look.nsFont(Socle.T.monoSm)
+            let bold = Look.nsFont(Socle.T.monoSm, bold: true)
             let out = NSMutableAttributedString()
             for line in lines {
                 for s in line {

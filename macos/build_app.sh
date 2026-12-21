@@ -9,7 +9,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 OUT_DIR="${1:-$ROOT}"
 APP_NAME="fCLEANER"
 BUNDLE_ID="fCLEANER"  # inchangé d'une version à l'autre : macOS garde les autorisations
-VERSION="2.1.0"
+VERSION="2.1.1"
 ICON="$ROOT/assets/icon.icns"
 APP="$OUT_DIR/$APP_NAME.app"
 
@@ -30,6 +30,9 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/$APP_NAME"
 cp "$ICON" "$APP/Contents/Resources/icon.icns"
+# Police très lisible (réglage Typographie)
+mkdir -p "$APP/Contents/Resources/fonts"
+cp "$HERE/../assets/fonts/"* "$APP/Contents/Resources/fonts/"
 # Langues déclarées : les panneaux système (choix de dossier…) suivent la langue du Mac
 for lang in fr en it es; do mkdir -p "$APP/Contents/Resources/$lang.lproj"; done
 cat > "$APP/Contents/Info.plist" <<PLIST

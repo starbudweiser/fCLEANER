@@ -533,5 +533,125 @@
   "Duration: {seconds} s",
   "Durata: {seconds} s",
   "Duración: {seconds} s"
+ ],
+ "Installer les mises à jour automatiquement": [
+  "Install updates automatically",
+  "Installa gli aggiornamenti automaticamente",
+  "Instalar las actualizaciones automáticamente"
+ ],
+ "Mises à jour automatiques : activées": [
+  "Automatic updates: on",
+  "Aggiornamenti automatici: attivi",
+  "Actualizaciones automáticas: activadas"
+ ],
+ "Mises à jour automatiques : désactivées": [
+  "Automatic updates: off",
+  "Aggiornamenti automatici: disattivati",
+  "Actualizaciones automáticas: desactivadas"
+ ],
+ "Nettoyeur d'instance": [
+  "Instance cleaner",
+  "Pulitore di istanze",
+  "Limpiador de instancias"
+ ],
+ "Réglages": [
+  "Settings",
+  "Impostazioni",
+  "Ajustes"
+ ],
+ "Réglages…": [
+  "Settings…",
+  "Impostazioni…",
+  "Ajustes…"
+ ],
+ "Apparence": [
+  "Appearance",
+  "Aspetto",
+  "Apariencia"
+ ],
+ "Thème": [
+  "Theme",
+  "Tema",
+  "Tema"
+ ],
+ "Sombre par défaut. Auto suit le réglage du Mac.": [
+  "Dark by default. Auto follows the Mac setting.",
+  "Scuro per impostazione predefinita. Auto segue l'impostazione del Mac.",
+  "Oscuro por defecto. Auto sigue el ajuste del Mac."
+ ],
+ "Clair": [
+  "Light",
+  "Chiaro",
+  "Claro"
+ ],
+ "Sombre": [
+  "Dark",
+  "Scuro",
+  "Oscuro"
+ ],
+ "Auto": [
+  "Auto",
+  "Auto",
+  "Auto"
+ ],
+ "Taille de l'interface": [
+  "Interface size",
+  "Dimensione dell'interfaccia",
+  "Tamaño de la interfaz"
+ ],
+ "Toute la fenêtre grandit d'un bloc. ⌥ +, ⌥ −, ⌥ 0 au clavier.": [
+  "The whole window scales as one. ⌥ +, ⌥ −, ⌥ 0 on the keyboard.",
+  "L'intera finestra cresce in blocco. ⌥ +, ⌥ −, ⌥ 0 da tastiera.",
+  "Toda la ventana crece en bloque. ⌥ +, ⌥ −, ⌥ 0 con el teclado."
+ ],
+ "Typographie": [
+  "Typography",
+  "Tipografia",
+  "Tipografía"
+ ],
+ "Police très lisible": [
+  "Highly legible font",
+  "Carattere ad alta leggibilità",
+  "Fuente muy legible"
+ ],
+ "Atkinson Hyperlegible Next à la place de la police du système.": [
+  "Atkinson Hyperlegible Next instead of the system font.",
+  "Atkinson Hyperlegible Next al posto del carattere di sistema.",
+  "Atkinson Hyperlegible Next en lugar de la fuente del sistema."
+ ],
+ "Taille du texte": [
+  "Text size",
+  "Dimensione del testo",
+  "Tamaño del texto"
+ ],
+ "Agrandit seulement les textes, en plus de la taille de l'interface.": [
+  "Enlarges text only, on top of the interface size.",
+  "Ingrandisce solo i testi, oltre alla dimensione dell'interfaccia.",
+  "Agranda solo los textos, además del tamaño de la interfaz."
+ ],
+ "Mises à jour": [
+  "Updates",
+  "Aggiornamenti",
+  "Actualizaciones"
+ ],
+ "Recherche une fois par jour, jamais pendant un traitement.": [
+  "Checks once a day, never during a job.",
+  "Controlla una volta al giorno, mai durante un'operazione.",
+  "Busca una vez al día, nunca durante un proceso."
+ ],
+ "Présentation": [
+  "View",
+  "Vista",
+  "Visualización"
+ ],
+ "Agrandir": [
+  "Zoom in",
+  "Ingrandisci",
+  "Ampliar"
+ ],
+ "Taille réelle": [
+  "Actual size",
+  "Dimensione reale",
+  "Tamaño real"
  ]
 }

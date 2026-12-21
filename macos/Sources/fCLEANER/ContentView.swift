@@ -13,14 +13,18 @@ struct ContentView: View {
 
     var body: some View {
         let _ = model.tick
-        VStack(spacing: Socle.M.space3) {
-            header
-            pathPanel
-            if model.progress != nil { progressPanel }
-            logPanel
-            actions
+        VStack(spacing: 0) {
+            band
+            VStack(spacing: Socle.M.space3) {
+                pageTitle
+                pathPanel
+                if model.progress != nil { progressPanel }
+                logPanel
+                actions
+            }
+            .padding(Socle.M.space3)
         }
-        .padding(Socle.M.space3)
+        .ignoresSafeArea(.container, edges: .top)  // le bandeau passe sous la barre de titre transparente
         .frame(minWidth: 760, minHeight: 640)
         .background(Socle.C.bg)
         .alert("fCLEANER", isPresented: $model.missingFolder) {
@@ -43,23 +47,30 @@ struct ContentView: View {
             .background(raised ? Socle.C.surfaceRaised : Socle.C.surface, in: RoundedRectangle(cornerRadius: Socle.M.radiusMd))
     }
 
-    /// Nom de l'appli en grand dans l'en-tête (28 pt, gras).
-    private static let logoStyle = Socle.TextStyle(size: 28, weight: .bold, tracking: 0.025, mono: false)
+    /// Bandeau « Mix 2 » de Socle (52 pt) : boutons de fenêtre natifs à gauche, logo vectoriel et nom centrés, filet en bas.
+    static let bandHeight: CGFloat = WindowChrome.barHeight
 
-    private var header: some View {
-        panel(true) {
-            VStack(alignment: .leading, spacing: Socle.M.space2) {
-                HStack(spacing: Socle.M.space2) {
-                    Image(systemName: "sparkles").font(.system(size: 28 * Socle.scale, weight: .semibold)).foregroundStyle(Socle.C.accentText)
-                    Text(branded: "fCLEANER")
-                }
-                .socle(Self.logoStyle).foregroundStyle(Socle.C.textStrong)
-                Text(L("Purge les résidus d'assemblage d'une instance ou d'une collection (MO2, Vortex, Nexus) : métadonnées, modgroups xEdit, caches système, sauvegardes (.BAK), doublons, documents bureautiques, sources graphiques (.PSD, .XCF, .PDN), lisez-moi et licences."))
-                    .socle(Socle.T.body).foregroundStyle(Socle.C.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+    private var band: some View {
+        HStack(spacing: Socle.M.space1) {
+            Image(systemName: "sparkles").font(.system(size: 22 * Socle.scale, weight: .semibold)).foregroundStyle(Socle.C.accentText)
+            Text(branded: "fCLEANER").ui(Socle.T.display)
         }
+        .foregroundStyle(Socle.C.textStrong)
+        .frame(maxWidth: .infinity, minHeight: Self.bandHeight, maxHeight: Self.bandHeight)
+        .background(Socle.C.surfaceRaised)
+        .background(WindowDragArea())
+        .overlay(alignment: .bottom) { Rectangle().fill(Socle.C.border).frame(height: 1) }
+    }
+
+    /// Titre de page et description, posés sur le fond (le nom de l'appli n'est pas répété).
+    private var pageTitle: some View {
+        VStack(alignment: .leading, spacing: Socle.M.space1) {
+            Text(L("Nettoyeur d'instance")).ui(Socle.T.heading).foregroundStyle(Socle.C.textStrong)
+            JustifiedText(text: L("Purge les résidus d'assemblage d'une instance ou d'une collection (MO2, Vortex, Nexus) : métadonnées, modgroups xEdit, caches système, sauvegardes (.BAK), doublons, documents bureautiques, sources graphiques (.PSD, .XCF, .PDN), lisez-moi et licences."),
+                          style: Socle.T.body, color: NSColor(Socle.C.textMuted))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Socle.M.space1)
     }
 
     private var pathPanel: some View {
@@ -69,7 +80,7 @@ struct ContentView: View {
                     .socleField()
                     .disabled(model.busy)
                 Button(L("Choisir un dossier")) { pickFolder() }
-                    .buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(model.busy)
+                    .buttonStyle(LookButtonStyle(.secondary)).fixedSize().disabled(model.busy)
             }
         }
     }
@@ -87,38 +98,40 @@ struct ContentView: View {
         case .done: step = model.progressClean ? L("Purge terminée") : L("Analyse terminée"); count = ""
         }
         return panel(true) {
-            VStack(alignment: .leading, spacing: Socle.M.space2_5) {
-                HStack(spacing: Socle.M.space3) {
-                    Text(verbatim: "\(pct) %")
-                        .socle(Socle.T.stat).monospacedDigit().foregroundStyle(Socle.C.textStrong)
-                        .frame(minWidth: 56, alignment: .leading)
-                    VStack(spacing: Socle.M.space1_5) {
-                        HStack {
-                            Text(step).socle(Socle.T.body).foregroundStyle(Socle.C.textMuted)
-                            Spacer(minLength: Socle.M.space3)
-                            Text(count).socle(Socle.T.body).monospacedDigit().foregroundStyle(Socle.C.textStrong)
+            // Pourcentage centré en hauteur sur le bloc de trois lignes (étape, barre, compteurs).
+            HStack(alignment: .center, spacing: Socle.M.space3) {
+                Text(verbatim: "\(pct) %")
+                    .ui(Self.percentStyle).monospacedDigit().foregroundStyle(Socle.C.textStrong)
+                    .frame(width: (Look.size(Self.percentStyle) * 3.4).rounded(), alignment: .center)  // largeur fixe : la barre ne bouge pas de 9 % à 100 %
+                VStack(alignment: .leading, spacing: Socle.M.space2) {
+                    HStack {
+                        Text(step).ui(Socle.T.body).foregroundStyle(Socle.C.textMuted)
+                        Spacer(minLength: Socle.M.space3)
+                        Text(count).ui(Socle.T.body).monospacedDigit().foregroundStyle(Socle.C.textStrong)
+                    }
+                    ProgressBar(fraction: done ? 1 : p.fraction, complete: done)
+                    HStack(spacing: Socle.M.space4) {
+                        if p.phase != .counting {
+                            Text(L("{files} fichier(s)", ["files": p.files]))
+                            Text(L("{dirs} dossier(s)", ["dirs": p.dirs]))
+                            Text(L("{size} à récupérer", ["size": formatSize(p.bytes)]))
                         }
-                        ProgressBar(fraction: done ? 1 : p.fraction, complete: done)
+                        if let d = model.duration { Text(L("Durée : {seconds} s", ["seconds": d])) }
                     }
+                    .ui(Socle.T.body).monospacedDigit().foregroundStyle(Socle.C.textMuted)
+                    .frame(minHeight: 16, alignment: .leading)
                 }
-                HStack(spacing: Socle.M.space4) {
-                    if p.phase != .counting {
-                        Text(L("{files} fichier(s)", ["files": p.files]))
-                        Text(L("{dirs} dossier(s)", ["dirs": p.dirs]))
-                        Text(L("{size} à récupérer", ["size": formatSize(p.bytes)]))
-                    }
-                    if let d = model.duration { Text(L("Durée : {seconds} s", ["seconds": d])) }
-                }
-                .socle(Socle.T.body).monospacedDigit().foregroundStyle(Socle.C.textMuted)
-                .frame(height: 16, alignment: .leading)
             }
         }
     }
 
+    /// Pourcentage de progression : 36 pt gras.
+    private static let percentStyle = Socle.TextStyle(size: 36, weight: .bold, tracking: 0, mono: false)
+
     private var logPanel: some View {
         panel {
             VStack(alignment: .leading, spacing: Socle.M.space2) {
-                Text(L("Journal")).socle(Socle.T.title).foregroundStyle(Socle.C.textStrong)
+                Text(L("Journal")).ui(Socle.T.title).foregroundStyle(Socle.C.textStrong)
                 LogView(model: model)
                     .overlay(Rectangle().stroke(Socle.C.border, lineWidth: 1))
             }
@@ -130,19 +143,19 @@ struct ContentView: View {
         panel {
             HStack(spacing: Socle.M.space2) {
                 Text(model.status)
-                    .socle(Socle.T.body).foregroundStyle(statusColor)
+                    .ui(Socle.T.body).foregroundStyle(statusColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(L("Règles de filtrage")) { showRules() }
-                    .buttonStyle(SocleButtonStyle(.tertiary)).fixedSize().disabled(model.busy)
+                    .buttonStyle(LookButtonStyle(.tertiary)).fixedSize().disabled(model.busy)
                 Button(L("Purger les résidus")) { model.askPurge() }
-                    .buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(!model.canPurge)
+                    .buttonStyle(LookButtonStyle(.secondary)).fixedSize().disabled(!model.canPurge)
                 if model.busy {
                     Button(L("Interrompre")) { model.interrupt() }
-                        .buttonStyle(SocleButtonStyle(.secondary)).fixedSize()
+                        .buttonStyle(LookButtonStyle(.secondary)).fixedSize()
                 } else {
                     Button(L("ANALYSER")) { model.start(clean: false) }
-                        .buttonStyle(SocleButtonStyle(.primary)).fixedSize()
+                        .buttonStyle(LookButtonStyle(.primary)).fixedSize()
                         .keyboardShortcut(.defaultAction)
                 }
             }
@@ -168,7 +181,7 @@ struct ContentView: View {
     }
 }
 
-/// Barre de progression Socle : piste `bg-sunken`, remplissage `accent-fill` (vert une fois terminé), 8 pt de haut.
+/// Barre de progression Socle : piste `bg-sunken`, remplissage `accent-fill` (vert une fois terminé), 14 pt de haut.
 struct ProgressBar: View {
     var fraction: Double
     var complete = false
@@ -176,15 +189,45 @@ struct ProgressBar: View {
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: 4).fill(Socle.C.bgSunken)
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: 7).fill(Socle.C.bgSunken)
+                RoundedRectangle(cornerRadius: 7)
                     .fill(complete ? Socle.C.successBorder : Socle.C.accentFill)
                     .frame(width: g.size.width * max(0, min(1, fraction)))
                     .animation(.linear(duration: 0.2), value: fraction)
             }
         }
-        .frame(height: 8)
+        .frame(height: 14)
         .accessibilityElement()
         .accessibilityValue(Text(verbatim: "\(Int(fraction * 100)) %"))
+    }
+}
+
+/// Texte justifié (SwiftUI ne sait pas justifier) : étiquette AppKit qui se mesure à la largeur proposée.
+struct JustifiedText: NSViewRepresentable {
+    let text: String
+    let style: Socle.TextStyle
+    let color: NSColor
+
+    func makeNSView(context: Context) -> NSTextField {
+        let f = NSTextField(wrappingLabelWithString: "")
+        f.isSelectable = false
+        f.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return f
+    }
+
+    func updateNSView(_ f: NSTextField, context: Context) {
+        let para = NSMutableParagraphStyle()
+        para.alignment = .justified
+        para.hyphenationFactor = 0
+        f.attributedStringValue = NSAttributedString(string: text, attributes: [
+            .font: Look.nsFont(style, bold: false),
+            .foregroundColor: color, .paragraphStyle: para, .kern: style.tracking * Look.size(style)])
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView f: NSTextField, context: Context) -> CGSize? {
+        let w = proposal.width ?? 600
+        f.preferredMaxLayoutWidth = w
+        let h = f.sizeThatFits(NSSize(width: w, height: .greatestFiniteMagnitude)).height
+        return CGSize(width: w, height: ceil(h))
     }
 }

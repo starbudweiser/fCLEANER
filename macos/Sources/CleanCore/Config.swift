@@ -40,5 +40,17 @@ public enum Config {
         }
     }
 
+    /// Installation automatique des mises à jour : activée tant que l'utilisateur ne l'a pas coupée.
+    public static func autoUpdate(_ config: [String: Any]) -> Bool { config["autoUpdate"] as? Bool ?? true }
+
+    // Apparence (réglages) : thème « dark » / « light » / « auto », taille de l'interface et du texte (1 = normale), police lisible.
+    public static func theme(_ config: [String: Any]) -> String {
+        let t = config["theme"] as? String ?? "dark"
+        return ["dark", "light", "auto"].contains(t) ? t : "dark"
+    }
+    public static func zoom(_ config: [String: Any]) -> Double { (config["zoom"] as? Double).flatMap { [0.9, 1, 1.15, 1.3, 1.5].contains($0) ? $0 : nil } ?? 1 }
+    public static func textSize(_ config: [String: Any]) -> Double { (config["textSize"] as? Double).flatMap { [1, 1.15, 1.3, 1.5].contains($0) ? $0 : nil } ?? 1 }
+    public static func legible(_ config: [String: Any]) -> Bool { config["legibleFont"] as? Bool ?? false }
+
     public static func choice(_ config: [String: Any]) -> String { normalize(config["language"] as? String) }
 }
