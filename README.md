@@ -19,23 +19,26 @@ After flattening a mod list (with mO2FLATTENER or by hand), the game folder is f
 ## Features
 
 - **Scan** first (dry run): nothing is deleted, the full list is shown with sizes.
+- **Progress bar with a percentage** while scanning or purging, with live counters (files, folders, size) and the duration at the end.
+- **Stop** button to interrupt a scan or a purge cleanly. A stopped scan leaves nothing to purge.
 - Removes OS caches (thumbs.db, desktop.ini, .DS_Store) and MO2 hidden files (`*.mohidden`).
 - Removes xEdit modgroups and Vortex / Nexus collection metadata and staging leftovers.
 - Removes backups and temporary files (`*.bak`, `*.tmp`, `* - copy.*`), office documents and graphic sources (.psd, .xcf, .pdn).
 - Removes readmes, changelogs and licenses.
 - Built-in **filtering rules** window listing everything that is targeted.
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
+- **Settings** (⌘,): light, dark or automatic theme, interface size from 90 to 150 % (⌥ +, ⌥ −, ⌥ 0), highly legible font and text size.
 
-### What's new in 1.3.0
+### What's new in 2.1
 
-- Signed with a Developer ID and notarized by Apple: macOS now opens the app without a security warning.
-- Rewritten as a native Swift app (no more Python/PyInstaller), same rules, same messages, same look. No more generic PyInstaller launcher, which antivirus scanners tend to flag.
-- The first letter of the app's name now uses the colour of its logo everywhere it appears.
-- Version number aligned across the Skyrim Mac Toolkit.
+- Progress bar with a percentage, live counters and a Stop button.
+- New Settings window (⌘,): theme, interface size, highly legible font and text size.
+- Updates now install on their own (can be turned off in Settings).
+- The title bar is part of the interface: one band with the window buttons and the centred logo.
 
 ### Screenshots
 
-![Dry-run scan of a mods folder](docs/screenshots/02_scan.png)
+![Dry-run scan of a mods folder, with the progress bar](docs/screenshots/02_scan.png)
 *Dry-run scan of a mods folder*
 
 ## Install
@@ -54,12 +57,12 @@ A Mac with **Apple Silicon** (M1 or later), **macOS 15 Sequoia** or later. Nativ
 ### How to use
 
 1. Click **Choose a folder** and select the assembled game folder (or a mods collection).
-2. Click **SCAN** and read the log.
-3. If the list is right, click **Purge leftovers**.
+2. Click **SCAN** and follow the progress bar, then read the log. **Stop** interrupts it.
+3. If the list is right, click **Purge leftovers** (available after a scan that found something) and confirm.
 
 ### Updates
 
-The app checks once a day whether a newer release exists on GitHub and offers to install it (signature checked), remind you later or skip that version; never while an operation is running. The full history is in [CHANGELOG.md](CHANGELOG.md).
+The app checks once a day whether a newer release exists on GitHub and installs it by itself after checking its signature and notarization; never while an operation is running. You can turn automatic install off in **Settings** (⌘,) and look for updates by hand from the app menu. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Build
 
@@ -103,27 +106,30 @@ Après l'aplatissement d'une liste de mods (avec mO2FLATTENER ou à la main), le
 ### Fonctions
 
 - **Analyse** d'abord (simulation) : rien n'est supprimé, la liste complète s'affiche avec les tailles.
+- **Barre de progression avec pourcentage** pendant l'analyse et la purge, avec compteurs en direct (fichiers, dossiers, taille) et durée à la fin.
+- Bouton **Interrompre** pour arrêter proprement une analyse ou une purge. Une analyse interrompue ne laisse rien à purger.
 - Supprime les caches système (thumbs.db, desktop.ini, .DS_Store) et les fichiers masqués de MO2 (`*.mohidden`).
 - Supprime les modgroups xEdit et les métadonnées et restes de staging des collections Vortex / Nexus.
 - Supprime les sauvegardes et fichiers temporaires (`*.bak`, `*.tmp`, `* - copie.*`), les documents bureautiques et les sources graphiques (.psd, .xcf, .pdn).
 - Supprime les lisez-moi, journaux de modifications et licences.
 - Fenêtre **Règles de filtrage** qui liste tout ce qui est ciblé.
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).
+- **Réglages** (⌘,) : thème clair, sombre ou automatique, taille de l'interface de 90 à 150 % (⌥ +, ⌥ −, ⌥ 0), police très lisible et taille du texte.
 
-### Nouveautés de la 1.3.0
+### Nouveautés de la 2.1
 
-- Signée avec un certificat Developer ID et notarisée par Apple : macOS ouvre désormais l'appli sans avertissement de sécurité.
-- Réécrite en appli Swift native (plus de Python ni de PyInstaller), mêmes règles, mêmes messages, même aspect. Plus de lanceur PyInstaller générique, souvent signalé par les antivirus.
-- La première lettre du nom de l'appli prend la couleur de son logo partout où il est écrit.
-- Numéro de version commun à tout le Skyrim Mac Toolkit.
+- Barre de progression avec pourcentage, compteurs en direct et bouton Interrompre.
+- Nouvelle fenêtre Réglages (⌘,) : thème, taille de l'interface, police très lisible et taille du texte.
+- Les mises à jour s'installent désormais toutes seules (désactivable dans les Réglages).
+- La barre de titre fait partie de l'interface : un seul bandeau avec les boutons de fenêtre et le logo centré.
 
 ### Mises à jour
 
-L'appli vérifie une fois par jour si une version plus récente existe sur GitHub et propose de l'installer (signature vérifiée), de rappeler plus tard ou d'ignorer cette version ; jamais pendant une opération en cours. L'historique complet est dans [CHANGELOG.md](CHANGELOG.md).
+L'appli vérifie une fois par jour si une version plus récente existe sur GitHub et l'installe toute seule après avoir vérifié sa signature et sa notarisation ; jamais pendant une opération en cours. L'installation automatique se désactive dans les **Réglages** (⌘,) et la recherche manuelle se lance depuis le menu de l'appli. L'historique complet est dans [CHANGELOG.md](CHANGELOG.md).
 
 ### Captures d'écran
 
-![Analyse simulée d'un dossier de mods](docs/screenshots/02_scan.png)
+![Analyse simulée d'un dossier de mods, avec la barre de progression](docs/screenshots/02_scan.png)
 *Analyse simulée d'un dossier de mods*
 
 ### Configuration requise
@@ -138,8 +144,8 @@ Un Mac **Apple Silicon** (M1 ou plus récent), **macOS 15 Sequoia** ou plus réc
 ### Utilisation
 
 1. Cliquez sur **Choisir un dossier** et sélectionnez le dossier de jeu assemblé (ou une collection de mods).
-2. Cliquez sur **ANALYSER** et lisez le journal.
-3. Si la liste convient, cliquez sur **Purger les résidus**.
+2. Cliquez sur **ANALYSER**, suivez la barre de progression puis lisez le journal. **Interrompre** l'arrête.
+3. Si la liste convient, cliquez sur **Purger les résidus** (disponible après une analyse qui a trouvé quelque chose) et confirmez.
 
 ### Questions fréquentes
 
