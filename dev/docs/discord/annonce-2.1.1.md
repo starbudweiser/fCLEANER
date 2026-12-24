@@ -1,4 +1,4 @@
-# Annonce Discord fCLEANER 2.1.1 (brouillon, non publiée)
+# Annonce Discord fCLEANER 2.1.1 (postée le 24/12/2026 vers 1 h 25 : EN dans #announcements, message 1585452871586021426, relayée par Publier ; FR, ES, IT en posts des forums aide-fr 1585453201010724946, ayuda-es 1585453355163984116, aiuto-it 1585453477834924123, étiquette Toolkit)
 
 Serveur « Skyrim Mac Toolkit ». EN dans `#announcements` (puis Publier), FR en post du forum `aide-fr`, ES dans `ayuda-es`, IT dans `aiuto-it`, étiquette fCLEANER si elle existe. Couvre la 2.1 (2.1.0 et 2.1.1, publiées le 21/12/2026), jamais annoncée.
 
