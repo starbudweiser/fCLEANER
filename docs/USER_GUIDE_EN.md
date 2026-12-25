@@ -31,7 +31,7 @@ The app follows your Mac's language (English, French, Italian or Spanish; Englis
 
 ![End of a purge](img/purge-en.png)
 
-- Purge scans the folder again before deleting. Anything added since your scan that matches the rules is deleted too.
+- Purge deletes only the list you scanned and confirmed. Anything new or changed since then stays, marked `[KEPT]`; run the scan again.
 - **Stop** interrupts between two items; what is already deleted stays deleted.
 - If you close the window during a job, fCLEANER stops it cleanly, then quits.
 - If an item fails, check that it is not open or protected.
@@ -45,13 +45,14 @@ Matching uses the name only and ignores upper and lower case.
 | System | `thumbs.db`, `desktop.ini`, `.DS_Store` |
 | Mod Organizer 2 | `*.mohidden` (files and folders) |
 | xEdit | `*.modgroups`, `modgroups.json`, `modgroups` folders |
-| Vortex, Nexus | `vortex.deployment.json`, `folder_managed_by_vortex`, `*.vortex_backup*`, `*.vortex_lnk`, `collection.json`, `collection.meta`, `manifest.json`, `__vortex_*` and `.vortex_staging` folders |
-| Backups and copies | `*.bak`, `*.tmp`, `*.crdownload`, names ending in ` - copy`, ` - copie`, ` - copia` |
+| Vortex, Nexus | `vortex.deployment.json`, `folder_managed_by_vortex`, `*.vortex_backup*`, `*.vortex_lnk`, `collection.json`, `collection.meta`, `__vortex_*` and `.vortex_staging` folders; `collection.json` and `manifest.json` at the root of a mod |
+| Backups and copies | `*.bak`, `*.tmp`, `*.crdownload`, names ending in ` - copy`, ` - copie`, ` - copia`; copies with a badly encoded name (` - ©.*`) |
 | Office | `*.doc`, `*.docx`, `*.rtf`, `*.odt` |
 | Graphics and tests | `*.psd`, `*.xcf`, `*.pdn`, `dummy texture.dds`, `faketexture.dds` |
 | Docs and licenses | `readme`, `read_me`, `read me`, `lisezmoi`, `lisez_moi`, `lisez moi`, `instruction(s)`, `changelog`, `license`, `licence`, `eula`, `copying`, as `.txt` or `.md` |
 
-- A matched folder is deleted with everything inside it.
+- A matched folder is deleted with what it held at scan time.
+- A mod root is the scanned folder, `Data`, a direct subfolder (not `meshes`, `textures`, `SKSE`…) or a mod stored in `mods`.
 - All other `.txt` files are kept; `SkyUI readme.txt` stays, because only the exact name is matched.
 - Symbolic links are never followed. A matched link is removed by itself and its target is left alone.
 

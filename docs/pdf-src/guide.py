@@ -40,8 +40,8 @@ d.add(title(B, ("Purger", "Purging")) +
              ("La fenêtre de confirmation rappelle le nombre de fichiers et de dossiers. <b>Annuler</b> est le bouton par défaut.", "The confirmation shows how many files and folders were found. <b>Cancel</b> is the default button."),
              ("Cliquez sur <b>Supprimer</b>. Le journal note chaque <b>[SUPPRIMÉ]</b> et chaque <b>[ERREUR]</b>.", "Click <b>Delete</b>. The log records each <b>[DELETED]</b> and each <b>[ERROR]</b>.")]) +
       shot("purge", ("Fin de purge (exemple) : nombre d'éléments et place libérée.", "End of a purge (example): item counts and space freed.")) +
-      note(("Suppression définitive, sans Corbeille. La purge analyse à nouveau le dossier : ce qui y est arrivé entre-temps et correspond aux règles part aussi.",
-            "Deletion is permanent, with no Trash. Purge scans the folder again, so anything added since that matches the rules is deleted too.")), B)
+      note(("Suppression définitive, sans Corbeille, et limitée à la liste analysée. Ce qui est apparu ou a changé depuis reste en place, noté <b>[CONSERVÉ]</b>.",
+            "Deletion is permanent, with no Trash, and limited to the scanned list. Anything new or changed since then stays, marked <b>[KEPT]</b>.")), B)
 d.add(title(B, ("Arrêt et erreurs", "Stopping and errors")) +
       cards([("Interrompre une purge", "L'arrêt se fait entre deux éléments. Ce qui est déjà supprimé le reste, et l'état indique combien.",
               "Stopping a purge", "It stops between two items. What is already deleted stays deleted, and the status line says how much."),
@@ -58,16 +58,16 @@ d.add(title(C, ("Les règles de filtrage", "Filtering rules")) +
             [(["Système", "thumbs.db, desktop.ini, .DS_Store"], ["System", "thumbs.db, desktop.ini, .DS_Store"]),
              (["Mod Organizer 2", "*.mohidden (fichiers et dossiers)"], ["Mod Organizer 2", "*.mohidden (files and folders)"]),
              (["xEdit", "*.modgroups, modgroups.json, dossiers modgroups"], ["xEdit", "*.modgroups, modgroups.json, modgroups folders"]),
-             (["Vortex, Nexus", "vortex.deployment.json, folder_managed_by_vortex, *.vortex_backup*, *.vortex_lnk, collection.json, collection.meta, manifest.json, dossiers __vortex_* et .vortex_staging"],
-              ["Vortex, Nexus", "vortex.deployment.json, folder_managed_by_vortex, *.vortex_backup*, *.vortex_lnk, collection.json, collection.meta, manifest.json, __vortex_* and .vortex_staging folders"]),
-             (["Sauvegardes et copies", "*.bak, *.tmp, *.crdownload, noms finissant par « - copy », « - copie », « - copia » (fichiers et dossiers)"],
-              ["Backups and copies", "*.bak, *.tmp, *.crdownload, names ending in “ - copy”, “ - copie”, “ - copia” (files and folders)"]),
+             (["Vortex, Nexus", "vortex.deployment.json, folder_managed_by_vortex, *.vortex_backup*, *.vortex_lnk, collection.json, collection.meta, dossiers __vortex_* et .vortex_staging ; collection.json et manifest.json à la racine d'un mod"],
+              ["Vortex, Nexus", "vortex.deployment.json, folder_managed_by_vortex, *.vortex_backup*, *.vortex_lnk, collection.json, collection.meta, __vortex_* and .vortex_staging folders; collection.json and manifest.json at the root of a mod"]),
+             (["Sauvegardes et copies", "*.bak, *.tmp, *.crdownload, noms finissant par « - copy », « - copie », « - copia » (fichiers et dossiers), copies au nom mal encodé (« - ©.* »)"],
+              ["Backups and copies", "*.bak, *.tmp, *.crdownload, names ending in “ - copy”, “ - copie”, “ - copia” (files and folders), copies with a badly encoded name (“ - ©.*”)"]),
              (["Bureautique", "*.doc, *.docx, *.rtf, *.odt"], ["Office", "*.doc, *.docx, *.rtf, *.odt"]),
              (["Graphisme et essais", "*.psd, *.xcf, *.pdn, dummy texture.dds, faketexture.dds"], ["Graphics and tests", "*.psd, *.xcf, *.pdn, dummy texture.dds, faketexture.dds"]),
              (["Notices", "readme, read_me, read me, lisezmoi, lisez_moi, lisez moi, instruction(s), changelog, license, licence, eula, copying, en .txt ou .md"],
               ["Docs", "readme, read_me, read me, lisezmoi, lisez_moi, lisez moi, instruction(s), changelog, license, licence, eula, copying, as .txt or .md"])]) +
-      note(("Les autres fichiers .txt sont conservés. Une notice n'est visée que si son nom est exactement celui-là : « SkyUI readme.txt » reste.",
-            "All other .txt files are kept. A readme is matched only when that is its whole name: “SkyUI readme.txt” stays.")), C)
+      note(("La racine d'un mod : le dossier analysé, Data, un sous-dossier direct (hors meshes, textures, SKSE…) ou un mod rangé dans « mods ». Les autres fichiers .txt sont conservés. Une notice n'est visée que si son nom est exactement celui-là : « SkyUI readme.txt » reste.",
+            "A mod root is the scanned folder, Data, a direct subfolder (not meshes, textures, SKSE…) or a mod stored in “mods”. All other .txt files are kept. A readme is matched only when that is its whole name: “SkyUI readme.txt” stays.")), C)
 d.add(title(C, ("Dans l'appli", "In the app")) +
       shot("regles", ("Bouton « Règles de filtrage » : la liste complète, à faire défiler.", "The Filtering rules button: the full list, scroll to read it."), width="100mm"), C)
 

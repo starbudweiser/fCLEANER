@@ -22,7 +22,8 @@ After flattening a mod list (with mO2FLATTENER or by hand), the game folder is f
 - **Progress bar with a percentage** while scanning or purging, with live counters (files, folders, size) and the duration at the end.
 - **Stop** button to interrupt a scan or a purge cleanly. A stopped scan leaves nothing to purge.
 - Removes OS caches (thumbs.db, desktop.ini, .DS_Store) and MO2 hidden files (`*.mohidden`).
-- Removes xEdit modgroups and Vortex / Nexus collection metadata and staging leftovers.
+- Removes xEdit modgroups and Vortex / Nexus collection metadata and staging leftovers (`collection.json` and `manifest.json` only at the root of a mod).
+- **Purge deletes only what the scan listed**: anything added or changed since then is kept.
 - Removes backups and temporary files (`*.bak`, `*.tmp`, `* - copy.*`), office documents and graphic sources (.psd, .xcf, .pdn).
 - Removes readmes, changelogs and licenses.
 - Built-in **filtering rules** window listing everything that is targeted.
@@ -109,7 +110,8 @@ Après l'aplatissement d'une liste de mods (avec mO2FLATTENER ou à la main), le
 - **Barre de progression avec pourcentage** pendant l'analyse et la purge, avec compteurs en direct (fichiers, dossiers, taille) et durée à la fin.
 - Bouton **Interrompre** pour arrêter proprement une analyse ou une purge. Une analyse interrompue ne laisse rien à purger.
 - Supprime les caches système (thumbs.db, desktop.ini, .DS_Store) et les fichiers masqués de MO2 (`*.mohidden`).
-- Supprime les modgroups xEdit et les métadonnées et restes de staging des collections Vortex / Nexus.
+- Supprime les modgroups xEdit et les métadonnées et restes de staging des collections Vortex / Nexus (`collection.json` et `manifest.json` seulement à la racine d'un mod).
+- **La purge ne supprime que ce que l'analyse a listé** : ce qui a été ajouté ou modifié depuis est conservé.
 - Supprime les sauvegardes et fichiers temporaires (`*.bak`, `*.tmp`, `* - copie.*`), les documents bureautiques et les sources graphiques (.psd, .xcf, .pdn).
 - Supprime les lisez-moi, journaux de modifications et licences.
 - Fenêtre **Règles de filtrage** qui liste tout ce qui est ciblé.

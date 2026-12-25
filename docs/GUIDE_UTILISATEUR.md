@@ -31,7 +31,7 @@ L'appli suit la langue du Mac (français, anglais, italien ou espagnol ; anglais
 
 ![Fin de purge](img/purge-fr.png)
 
-- La purge analyse à nouveau le dossier avant de supprimer. Ce qui y est arrivé depuis l'analyse et correspond aux règles part aussi.
+- La purge ne supprime que la liste analysée et annoncée. Ce qui est apparu ou a changé depuis reste en place, noté `[CONSERVÉ]` ; relancez l'analyse.
 - **Interrompre** arrête entre deux éléments ; ce qui est déjà supprimé le reste.
 - Si vous fermez la fenêtre pendant un travail, fCLEANER l'arrête proprement puis quitte.
 - En cas d'échec sur un élément, vérifiez qu'il n'est ni ouvert ni protégé.
@@ -45,13 +45,14 @@ La reconnaissance porte sur le nom seul, sans tenir compte des majuscules.
 | Système | `thumbs.db`, `desktop.ini`, `.DS_Store` |
 | Mod Organizer 2 | `*.mohidden` (fichiers et dossiers) |
 | xEdit | `*.modgroups`, `modgroups.json`, dossiers `modgroups` |
-| Vortex, Nexus | `vortex.deployment.json`, `folder_managed_by_vortex`, `*.vortex_backup*`, `*.vortex_lnk`, `collection.json`, `collection.meta`, `manifest.json`, dossiers `__vortex_*` et `.vortex_staging` |
-| Sauvegardes et copies | `*.bak`, `*.tmp`, `*.crdownload`, noms finissant par ` - copy`, ` - copie`, ` - copia` |
+| Vortex, Nexus | `vortex.deployment.json`, `folder_managed_by_vortex`, `*.vortex_backup*`, `*.vortex_lnk`, `collection.json`, `collection.meta`, dossiers `__vortex_*` et `.vortex_staging` ; `collection.json` et `manifest.json` à la racine d'un mod |
+| Sauvegardes et copies | `*.bak`, `*.tmp`, `*.crdownload`, noms finissant par ` - copy`, ` - copie`, ` - copia` ; copies au nom mal encodé (` - ©.*`) |
 | Bureautique | `*.doc`, `*.docx`, `*.rtf`, `*.odt` |
 | Graphisme et essais | `*.psd`, `*.xcf`, `*.pdn`, `dummy texture.dds`, `faketexture.dds` |
 | Notices et licences | `readme`, `read_me`, `read me`, `lisezmoi`, `lisez_moi`, `lisez moi`, `instruction(s)`, `changelog`, `license`, `licence`, `eula`, `copying`, en `.txt` ou `.md` |
 
-- Un dossier ciblé est supprimé avec tout son contenu.
+- Un dossier ciblé est supprimé avec ce qu'il contenait à l'analyse.
+- La racine d'un mod : le dossier analysé, `Data`, un sous-dossier direct (hors `meshes`, `textures`, `SKSE`…) ou un mod rangé dans `mods`.
 - Les autres fichiers `.txt` sont conservés ; `SkyUI readme.txt` reste, car seul le nom exact est visé.
 - Les liens symboliques ne sont jamais suivis. Un lien ciblé est supprimé seul, sa cible reste intacte.
 

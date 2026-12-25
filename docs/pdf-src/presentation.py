@@ -49,7 +49,7 @@ d.add(title(E_, ("Fiche technique", "Facts and limits")) +
              (["Mises à jour", "vérification une fois par jour sur GitHub, installation automatique désactivable"], ["Updates", "checked once a day on GitHub, automatic install can be turned off"])]) +
       h3(("Les limites", "Limits")) +
       bullets([("Les éléments sont reconnus à leur nom, jamais à leur contenu.", "Items are matched by name, never by content."),
-               ("Un dossier ciblé est supprimé avec tout ce qu'il contient.", "A matched folder is deleted with everything inside it."),
+               ("Un dossier ciblé est supprimé avec ce qu'il contenait à l'analyse.", "A matched folder is deleted with what it held at scan time."),
                ("Il n'y a ni annulation ni liste d'exceptions.", "There is no undo and no exclusion list.")]), E_)
 
 d.chapter("4", ("Licence et soutien", "License and support"))
