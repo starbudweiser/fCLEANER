@@ -58,7 +58,7 @@ let translations: [String: [String]] = [
     "Marqueurs : `folder_managed_by_vortex`, `__folder_managed_by_vortex`": ["Markers: `folder_managed_by_vortex`, `__folder_managed_by_vortex`", "Marcatori: `folder_managed_by_vortex`, `__folder_managed_by_vortex`", "Marcadores: `folder_managed_by_vortex`, `__folder_managed_by_vortex`"],
     "Sauvegardes : `ActiveMods.json.vortex_backup`, `Engine.log.vortex_backup`, `*.vortex_backup*`": ["Backups: `ActiveMods.json.vortex_backup`, `Engine.log.vortex_backup`, `*.vortex_backup*`", "Backup: `ActiveMods.json.vortex_backup`, `Engine.log.vortex_backup`, `*.vortex_backup*`", "Copias: `ActiveMods.json.vortex_backup`, `Engine.log.vortex_backup`, `*.vortex_backup*`"],
     "Liens symboliques résiduels : `*.vortex_lnk`": ["Residual symlinks: `*.vortex_lnk`", "Collegamenti simbolici: `*.vortex_lnk`", "Enlaces simbólicos residuales: `*.vortex_lnk`"],
-    "Métadonnées Nexus : `collection.json`, `collection.meta`, `manifest.json`": ["Nexus metadata: `collection.json`, `collection.meta`, `manifest.json`", "Metadati: `collection.json`, `collection.meta`, `manifest.json`", "Metadatos: `collection.json`, `collection.meta`, `manifest.json`"],
+    "Métadonnées Nexus : `collection.meta`, et `collection.json`, `manifest.json` à la racine d'un mod": ["Nexus metadata: `collection.meta`, plus `collection.json` and `manifest.json` at the root of a mod", "Metadati Nexus: `collection.meta`, e `collection.json`, `manifest.json` alla radice di un mod", "Metadatos de Nexus: `collection.meta`, y `collection.json`, `manifest.json` en la raíz de un mod"],
     "Dossiers temporaires : `__vortex_*`, `.vortex_staging/`": ["Staging folders: `__vortex_*`, `.vortex_staging/`", "Cartelle di staging: `__vortex_*`, `.vortex_staging/`", "Carpetas de staging: `__vortex_*`, `.vortex_staging/`"],
     "5. Sauvegardes, temporaires et doublons": ["5. Backups, temporary files and duplicates", "5. Backup, temporanei e duplicati", "5. Copias, temporales y duplicados"],
     "Sauvegardes : `*.bak`, `*.tmp`, `*.crdownload`": ["Backups: `*.bak`, `*.tmp`, `*.crdownload`", "Backup: `*.bak`, `*.tmp`, `*.crdownload`", "Copias de seguridad: `*.bak`, `*.tmp`, `*.crdownload`"],
@@ -133,4 +133,7 @@ let translations: [String: [String]] = [
     "Présentation": ["View", "Vista", "Visualización"],
     "Agrandir": ["Zoom in", "Ingrandisci", "Ampliar"],
     "Taille réelle": ["Actual size", "Dimensione reale", "Tamaño real"],
+    "Copies au nom mal encodé : ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`": ["Copies with a badly encoded name: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`", "Copie con nome codificato male: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`", "Copias con nombre mal codificado: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`"],
+    "[CONSERVÉ]": ["[KEPT]", "[CONSERVATO]", "[CONSERVADO]"],
+    "{count} élément(s) modifié(s) ou disparu(s) depuis l'analyse : rien de nouveau n'a été supprimé. Relancez l'analyse.": ["{count} item(s) changed or gone since the scan: nothing new was deleted. Run the scan again.", "{count} elemento/i modificato/i o sparito/i dall'analisi: nulla di nuovo è stato eliminato. Ripeta l'analisi.", "{count} elemento(s) modificado(s) o desaparecido(s) desde el análisis: no se ha eliminado nada nuevo. Repita el análisis."],
 ]

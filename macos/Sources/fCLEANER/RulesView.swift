@@ -22,11 +22,12 @@ let ruleSections: [RuleSection] = [
         N_("Marqueurs : `folder_managed_by_vortex`, `__folder_managed_by_vortex`"),
         N_("Sauvegardes : `ActiveMods.json.vortex_backup`, `Engine.log.vortex_backup`, `*.vortex_backup*`"),
         N_("Liens symboliques résiduels : `*.vortex_lnk`"),
-        N_("Métadonnées Nexus : `collection.json`, `collection.meta`, `manifest.json`"),
+        N_("Métadonnées Nexus : `collection.meta`, et `collection.json`, `manifest.json` à la racine d'un mod"),
         N_("Dossiers temporaires : `__vortex_*`, `.vortex_staging/`")]),
     RuleSection(title: N_("5. Sauvegardes, temporaires et doublons"), items: [
         N_("Sauvegardes : `*.bak`, `*.tmp`, `*.crdownload`"),
         N_("Copies de fichiers : ` - copy.*`, ` - copie.*`, ` - copia.*`"),
+        N_("Copies au nom mal encodé : ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`"),
         N_("Dossiers doublons : ` - copy`, ` - copie`, ` - copia`")]),
     RuleSection(title: N_("6. Documents bureautiques"), items: [
         N_("Traitements de texte : `*.doc`, `*.docx`, `*.rtf`, `*.odt`")]),

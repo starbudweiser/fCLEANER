@@ -7,10 +7,18 @@ Notes de version / release notes (EN + FR). Translations in IT and ES: see the N
 **English**
 
 - After a purge, the progress panel now shows the space actually freed (it still read "to reclaim").
+- Purge now deletes only what the scan listed and the confirmation announced; anything added or changed since then is kept.
+- `collection.json` and `manifest.json` are only targeted at the root of a mod.
+- Sizes use your language's decimal separator.
+- The filtering rules now mention copies with a badly encoded name.
 
 **Français**
 
 - Après une purge, le panneau de progression indique la place réellement libérée (il affichait encore « à récupérer »).
+- La purge ne supprime plus que ce que l'analyse a listé et que la confirmation a annoncé ; ce qui a été ajouté ou modifié depuis est conservé.
+- `collection.json` et `manifest.json` ne sont visés qu'à la racine d'un mod.
+- Les tailles utilisent le séparateur décimal de la langue.
+- Les règles de filtrage mentionnent les copies au nom mal encodé.
 
 ## 2.1.1
 

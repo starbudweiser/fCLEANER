@@ -1,4 +1,4 @@
-// Suppression définitive (pas la Corbeille) : un fichier, ou un dossier avec tout son contenu. Les liens symboliques
+// Suppression définitive (pas la Corbeille), limitée à ce que l'analyse a relevé. Les liens symboliques
 // sont supprimés eux-mêmes, jamais leur cible. Erreurs au format de la version Python : « [Errno 13] … : 'chemin' ».
 
 import Foundation
@@ -14,23 +14,46 @@ public func removeFile(_ path: String) throws {
     if unlink(path) != 0 { throw PurgeError(code: errno, path: path) }
 }
 
-/// Supprime un dossier et son contenu ; un lien symbolique est supprimé seul. S'arrête à la première erreur (comme shutil.rmtree).
-public func removeTree(_ path: String) throws {
-    var st = stat()
-    guard lstat(path, &st) == 0 else { throw PurgeError(code: errno, path: path) }
-    if (st.st_mode & S_IFMT) != S_IFDIR {
-        try removeFile(path)  // lien symbolique (ou autre) : jamais suivi
-        return
+/// Vrai si tous les dossiers entre la cible et l'élément sont encore de vrais dossiers : un parent remplacé par un lien
+/// depuis l'analyse ferait supprimer ailleurs.
+func parentsAreReal(_ path: String, below target: String) -> Bool {
+    var current = target
+    for part in relativePath(path, to: target).split(separator: "/").dropLast() {
+        current = joinPath(current, String(part))
+        if Stamp(current)?.isDirectory != true { return false }
     }
-    guard let d = opendir(path) else { throw PurgeError(code: errno, path: path) }
-    var names: [String] = []
-    while let e = readdir(d) {
-        let name = withUnsafePointer(to: &e.pointee.d_name) {
-            $0.withMemoryRebound(to: CChar.self, capacity: Int(MAXNAMLEN) + 1) { String(cString: $0) }
+    return true
+}
+
+/// Supprime un fichier de la liste analysée. Renvoie faux, sans rien toucher, s'il a disparu ou changé.
+func removeListedFile(_ item: Item, below target: String) throws -> Bool {
+    guard parentsAreReal(item.path, below: target), let now = Stamp(item.path), now == item.stamp else { return false }
+    try removeFile(item.path)
+    return true
+}
+
+/// Supprime, dans un dossier de la liste analysée, ce qui y était à l'analyse, puis le dossier s'il est vide.
+/// `removed` est faux quand le dossier est conservé parce qu'il contient du nouveau ou du modifié.
+func removeListedFolder(_ item: Item, below target: String) throws -> (removed: Bool, freed: Int64) {
+    guard parentsAreReal(item.path, below: target), let now = Stamp(item.path), let then = item.stamp, now.sameEntry(then)
+    else { return (false, 0) }
+    if now.isLink {  // lien symbolique : le lien seul, jamais sa cible
+        try removeFile(item.path)
+        return (true, 0)
+    }
+    var freed: Int64 = 0
+    // les plus profonds d'abord : un dossier est vidé avant d'être retiré
+    let depth = { (e: Entry) in e.path.utf8.reduce(0) { $1 == UInt8(ascii: "/") ? $0 + 1 : $0 } }
+    for entry in item.contents.map({ (depth($0), $0) }).sorted(by: { $0.0 > $1.0 }).map(\.1) {
+        guard parentsAreReal(entry.path, below: target), let now = Stamp(entry.path), let then = entry.stamp else { continue }
+        if now.isDirectory {
+            if now.sameEntry(then), rmdir(entry.path) != 0, errno != ENOTEMPTY { throw PurgeError(code: errno, path: entry.path) }
+        } else if now == then {
+            try removeFile(entry.path)
+            freed += entry.size
         }
-        if name != "." && name != ".." { names.append(name) }
     }
-    closedir(d)
-    for n in names { try removeTree(joinPath(path, n)) }
-    if rmdir(path) != 0 { throw PurgeError(code: errno, path: path) }
+    if rmdir(item.path) == 0 { return (true, freed) }
+    if errno != ENOTEMPTY || !item.complete { throw PurgeError(code: errno, path: item.path) }
+    return (false, freed)
 }

@@ -44,6 +44,14 @@ public enum Patterns {
         #"^modgroups$"#,
     ]
 
+    /// Métadonnées Nexus : un mod peut avoir son propre fichier de ce nom plus bas, on ne les vise qu'à la racine d'un mod.
+    static func matchesModRootOnly(_ name: String) -> Bool { ["collection.json", "manifest.json"].contains(name.lowercased()) }
+
+    /// Dossiers de ressources du jeu : jamais la racine d'un mod.
+    static let assetDirs: Set<String> = ["meshes", "textures", "scripts", "source", "skse", "f4se", "interface", "mcm", "seq", "sound",
+                                         "music", "video", "strings", "shaders", "shadersfx", "grass", "lodsettings", "dialogueviews",
+                                         "calientetools", "nemesis_engine", "netscriptframework", "platform"]
+
     // Une seule expression par catégorie : un test par nom au lieu d'une boucle sur chaque motif.
     static let fileRegex = compile(file)
     static let dirRegex = compile(dir)

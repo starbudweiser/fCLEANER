@@ -2,10 +2,42 @@
 
 import Foundation
 
+/// Identité d'une entrée au moment de l'analyse : la purge ne supprime que ce qui est resté le même.
+public struct Stamp: Equatable, Sendable {
+    let device: Int32, inode: UInt64, mode: mode_t, size: Int64, seconds: Int, nanoseconds: Int
+
+    init?(_ path: String) {
+        var st = stat()
+        guard lstat(path, &st) == 0 else { return nil }
+        device = st.st_dev; inode = st.st_ino; mode = st.st_mode & S_IFMT; size = Int64(st.st_size)
+        seconds = st.st_mtimespec.tv_sec; nanoseconds = st.st_mtimespec.tv_nsec
+    }
+
+    var isDirectory: Bool { mode == S_IFDIR }
+    var isLink: Bool { mode == S_IFLNK }
+    /// Même entrée, contenu mis à part (la date d'un dossier change dès qu'on y ajoute quelque chose).
+    func sameEntry(_ other: Stamp) -> Bool { device == other.device && inode == other.inode && mode == other.mode }
+}
+
+/// Élément contenu dans un dossier retenu ; `size` vaut 0 pour ce qui ne compte pas dans la taille du dossier.
+public struct Entry: Equatable, Sendable {
+    let path: String
+    let size: Int64
+    let stamp: Stamp?
+}
+
 public struct Item: Equatable, Sendable {
     public let path: String
     public let size: Int64
-    public init(path: String, size: Int64) { self.path = path; self.size = size }
+    let stamp: Stamp?
+    /// Contenu d'un dossier retenu, tel qu'analysé.
+    let contents: [Entry]
+    /// Faux si une partie du dossier était illisible.
+    let complete: Bool
+
+    init(path: String, size: Int64, stamp: Stamp?, contents: [Entry] = [], complete: Bool = true) {
+        self.path = path; self.size = size; self.stamp = stamp; self.contents = contents; self.complete = complete
+    }
 }
 
 public struct ScanResult: Sendable {
@@ -67,18 +99,37 @@ func walk(_ top: String, _ visit: (_ root: String, _ dirs: inout [String], _ fil
     return errors
 }
 
-/// Taille cumulée des fichiers d'un dossier (sans suivre les liens symboliques) ; 0 pour un lien.
-public func treeSize(_ path: String) -> Int64 {
-    if isSymlink(path) { return 0 }
+/// Dossier retenu : son contenu et la taille cumulée de ses fichiers. Un lien symbolique n'a ni l'un ni l'autre.
+func folderItem(_ path: String) -> Item {
+    let stamp = Stamp(path)
+    if isSymlink(path) { return Item(path: path, size: 0, stamp: stamp) }
     var total: Int64 = 0
-    walk(path) { root, _, files in
+    var contents: [Entry] = []
+    let errors = walk(path) { root, dirs, files in
+        for d in dirs {
+            let p = joinPath(root, d)
+            contents.append(Entry(path: p, size: 0, stamp: Stamp(p)))
+        }
         for f in files {
-            var st = stat()
-            if lstat(joinPath(root, f), &st) == 0 { total += Int64(st.st_size) }
+            let p = joinPath(root, f)
+            let s = Stamp(p)
+            total += s?.size ?? 0
+            contents.append(Entry(path: p, size: s?.size ?? 0, stamp: s))
         }
         return true
     }
-    return total
+    return Item(path: path, size: total, stamp: stamp, contents: contents, complete: errors == 0)
+}
+
+/// Dossier où un mod pose ses métadonnées : le dossier analysé, `Data`, un sous-dossier direct (hors dossiers de ressources
+/// du jeu) ou un mod rangé dans un dossier `mods`.
+func isModRoot(_ folder: String, in target: String) -> Bool {
+    if folder == target { return true }
+    let parts = relativePath(folder, to: target).split(separator: "/").map { $0.lowercased() }
+    guard let name = parts.last else { return true }
+    if name == "data" { return true }
+    if parts.count == 1 { return !Patterns.assetDirs.contains(name) }
+    return parts[parts.count - 2] == "mods"
 }
 
 /// Parcours descendant : un dossier parasite est retenu en bloc et n'est pas exploré,
@@ -113,19 +164,19 @@ public func scan(_ target: String, isCancelled: () -> Bool = { false }, progress
         for d in dirs {
             if Patterns.matchesDir(d) {
                 let path = joinPath(root, d)
-                let size = treeSize(path)
-                result.dirs.append(Item(path: path, size: size))
-                p.dirs += 1; p.bytes += size
+                let item = folderItem(path)
+                result.dirs.append(item)
+                p.dirs += 1; p.bytes += item.size
             } else {
                 kept.append(d)
             }
         }
         dirs = kept
-        for f in files where Patterns.matchesFile(f) {
+        for f in files where Patterns.matchesFile(f) && (!Patterns.matchesModRootOnly(f) || isModRoot(root, in: target)) {
             let path = joinPath(root, f)
-            var st = stat()
-            let size = lstat(path, &st) == 0 ? Int64(st.st_size) : 0
-            result.files.append(Item(path: path, size: size))
+            let stamp = Stamp(path)
+            let size = stamp?.size ?? 0
+            result.files.append(Item(path: path, size: size, stamp: stamp))
             p.files += 1; p.bytes += size
         }
         progress(p)

@@ -284,11 +284,11 @@
   "Collegamenti simbolici: `*.vortex_lnk`",
   "Enlaces simbólicos residuales: `*.vortex_lnk`"
  ],
- "Métadonnées Nexus : `collection.json`, `collection.meta`, `manifest.json`": [
-  "Nexus metadata: `collection.json`, `collection.meta`, `manifest.json`",
-  "Metadati: `collection.json`, `collection.meta`, `manifest.json`",
-  "Metadatos: `collection.json`, `collection.meta`, `manifest.json`"
- ],
+  "Métadonnées Nexus : `collection.meta`, et `collection.json`, `manifest.json` à la racine d'un mod": [
+   "Nexus metadata: `collection.meta`, plus `collection.json` and `manifest.json` at the root of a mod",
+   "Metadati Nexus: `collection.meta`, e `collection.json`, `manifest.json` alla radice di un mod",
+   "Metadatos de Nexus: `collection.meta`, y `collection.json`, `manifest.json` en la raíz de un mod"
+  ],
  "Dossiers temporaires : `__vortex_*`, `.vortex_staging/`": [
   "Staging folders: `__vortex_*`, `.vortex_staging/`",
   "Cartelle di staging: `__vortex_*`, `.vortex_staging/`",
@@ -658,5 +658,20 @@
   "Actual size",
   "Dimensione reale",
   "Tamaño real"
- ]
+ ],
+  "Copies au nom mal encodé : ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`": [
+   "Copies with a badly encoded name: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`",
+   "Copie con nome codificato male: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`",
+   "Copias con nombre mal codificado: ` - ©.*`, ` - ▒.*`, ` - ¥.*`, ` - ?.*`"
+  ],
+  "[CONSERVÉ]": [
+   "[KEPT]",
+   "[CONSERVATO]",
+   "[CONSERVADO]"
+  ],
+  "{count} élément(s) modifié(s) ou disparu(s) depuis l'analyse : rien de nouveau n'a été supprimé. Relancez l'analyse.": [
+   "{count} item(s) changed or gone since the scan: nothing new was deleted. Run the scan again.",
+   "{count} elemento/i modificato/i o sparito/i dall'analisi: nulla di nuovo è stato eliminato. Ripeta l'analisi.",
+   "{count} elemento(s) modificado(s) o desaparecido(s) desde el análisis: no se ha eliminado nada nuevo. Repita el análisis."
+  ]
 }

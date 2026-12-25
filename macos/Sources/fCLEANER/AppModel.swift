@@ -49,7 +49,7 @@ final class AppModel {
     var logTick = 0  // change quand le journal a du nouveau
 
     /// Dossier, fichiers et dossiers de la dernière analyse non vide : la purge n'est proposée qu'après elle.
-    var scanned: (folder: String, files: Int, dirs: Int)?
+    var scanned: (folder: String, files: Int, dirs: Int, list: ScanResult)?
 
     /// Avancement affiché dans le panneau de progression ; nil tant qu'aucun travail n'a été lancé sur ce dossier.
     var progress: JobProgress?
@@ -100,6 +100,9 @@ final class AppModel {
 
     func start(clean: Bool) {
         guard !busy else { return }
+        // Une purge ne porte que sur la liste analysée et annoncée dans la confirmation
+        let approved = clean && canPurge ? scanned?.list : nil
+        if clean && approved == nil { return }
         let target = validFolder
         if target.isEmpty { missingFolder = true; return }
         log.clear(); logTick += 1
@@ -116,11 +119,14 @@ final class AppModel {
         let store = log
         let sem = done
         Thread.detachNewThread { [weak self] in
-            let result = runJob(target: target, clean: clean, isCancelled: { flag.isSet },
+            var found: ScanResult?
+            let result = runJob(target: target, clean: clean, approved: approved, isCancelled: { flag.isSet },
                                 log: { store.add($0) }, 
                                 status: { s in DispatchQueue.main.async { MainActor.assumeIsolated { self?.status = s } } },
-                                progress: { pstore.set($0) })
-            DispatchQueue.main.async { MainActor.assumeIsolated { self?.finished(result) } }
+                                progress: { pstore.set($0) },
+                                found: { found = $0 })
+            let list = found
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.finished(result, list) } }
             sem.signal()
         }
         pump()
@@ -134,7 +140,7 @@ final class AppModel {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { MainActor.assumeIsolated { self.pump() } }
     }
 
-    private func finished(_ r: JobResult) {
+    private func finished(_ r: JobResult, _ list: ScanResult?) {
         running = false
         if closing { return }  // fenêtre en cours de fermeture : pas de message de fin
         if r.cancelled {
@@ -146,7 +152,7 @@ final class AppModel {
             progress = p
             duration = max(1, Int(Date().timeIntervalSince(startedAt).rounded()))
         }
-        scanned = !r.cancelled && !r.clean && (r.files > 0 || r.dirs > 0) ? (trimmed, r.files, r.dirs) : nil
+        if let list, !r.cancelled, !r.clean, r.files + r.dirs > 0 { scanned = (trimmed, r.files, r.dirs, list) } else { scanned = nil }
         busy = false
         logTick += 1
         if r.cancelled {
@@ -156,6 +162,9 @@ final class AppModel {
             status = r.summary
             statusTone = r.errors > 0 ? .danger : .success
             resultText = r.summary + (r.errors > 0 ? "\n\n" + L("Erreur : {count} élément(s) n'ont pas pu être supprimés. Vérifiez qu'ils ne sont pas ouverts ou protégés.", ["count": r.errors]) : "")
+            if r.skipped > 0 {
+                resultText? += "\n\n" + L("{count} élément(s) modifié(s) ou disparu(s) depuis l'analyse : rien de nouveau n'a été supprimé. Relancez l'analyse.", ["count": r.skipped])
+            }
         } else {
             status = r.summary
             statusTone = r.files + r.dirs == 0 ? .success : .none

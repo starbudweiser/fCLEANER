@@ -88,14 +88,18 @@ final class CleanCoreTests: XCTestCase {
     func testFormatSize() {
         XCTAssertEqual(formatSize(0), "0 octets")
         XCTAssertEqual(formatSize(1023), "1023 octets")
-        XCTAssertEqual(formatSize(1024), "1.0 Ko")
-        XCTAssertEqual(formatSize(1536), "1.5 Ko")
-        XCTAssertEqual(formatSize(1024 * 1024), "1.00 Mo")
-        XCTAssertEqual(formatSize(5 * 1024 * 1024 + 524288), "5.50 Mo")
-        XCTAssertEqual(formatSize(3 * 1024 * 1024 * 1024), "3.00 Go")
+        XCTAssertEqual(formatSize(1024), "1,0 Ko")
+        XCTAssertEqual(formatSize(1536), "1,5 Ko")
+        XCTAssertEqual(formatSize(1024 * 1024), "1,00 Mo")
+        XCTAssertEqual(formatSize(5 * 1024 * 1024 + 524288), "5,50 Mo")
+        XCTAssertEqual(formatSize(3 * 1024 * 1024 * 1024), "3,00 Go")
         I18n.setLang("en")
         XCTAssertEqual(formatSize(2048), "2.0 KB")
         XCTAssertEqual(formatSize(10), "10 bytes")
+        I18n.setLang("it")
+        XCTAssertEqual(formatSize(2048), "2,0 KB")
+        I18n.setLang("es")
+        XCTAssertEqual(formatSize(1024 * 1024), "1,00 MB")
     }
 
     // MARK: Parcours
@@ -209,9 +213,9 @@ final class CleanCoreTests: XCTestCase {
         XCTAssertTrue(fm.fileExists(atPath: dir.appendingPathComponent("m/Old - Copy/a.bak").path))
         XCTAssertEqual(statuses, ["Traitement en cours (SIMULATION, aucune modification)…"])
         let texts = lines.map { $0.map(\.text).joined() }
-        XCTAssertTrue(texts.contains("\u{00a0}\u{00a0}[DÉTECTÉ] m/readme.txt (2.0 Ko)"), texts.joined(separator: "\n"))
+        XCTAssertTrue(texts.contains("\u{00a0}\u{00a0}[DÉTECTÉ] m/readme.txt (2,0 Ko)"), texts.joined(separator: "\n"))
         XCTAssertTrue(texts.contains("\u{00a0}\u{00a0}[DOSSIER DÉTECTÉ] m/Old - Copy/ (1 octets)"))
-        XCTAssertTrue(texts.contains("Détectés : 1 fichier(s), 1 dossier(s), 2.0 Ko"))
+        XCTAssertTrue(texts.contains("Détectés : 1 fichier(s), 1 dossier(s), 2,0 Ko"))
         XCTAssertTrue(texts.last!.hasPrefix("Rien n'a été supprimé. Cliquez sur « Purger les résidus »"))
     }
 
@@ -274,6 +278,62 @@ final class CleanCoreTests: XCTestCase {
         XCTAssertEqual(res.errors, 1)
         XCTAssertEqual(res.dirs, 1)
         XCTAssertFalse(fm.fileExists(atPath: dir.appendingPathComponent("Zed - Copy").path))
+    }
+
+    // MARK: La purge s'en tient à la liste analysée
+
+    private func exists(_ rel: String) -> Bool { fm.fileExists(atPath: dir.appendingPathComponent(rel).path) }
+
+    private func analyse() -> ScanResult {
+        var list = ScanResult()
+        _ = runJob(target: dir.path, clean: false, log: { _ in }, status: { _ in }, found: { list = $0 })
+        return list
+    }
+
+    func testPurgeIgnoresWhatAppearedAfterTheScan() throws {
+        try file("m/a.bak", 10); try file("m/changed.bak", 10); try file("m/gone.bak", 10)
+        try file("m/Old - Copy/b.nif", 100); try file("m/Old - Copy/deep/c.nif", 200)
+        let list = analyse()
+        XCTAssertEqual(list.files.count, 3); XCTAssertEqual(list.dirs.count, 1)
+
+        try file("m/new.bak"); try file("m/New - Copy/d.nif"); try file("m/Old - Copy/deep/new.nif")
+        try file("m/changed.bak", 999)
+        try fm.removeItem(at: dir.appendingPathComponent("m/gone.bak"))
+
+        var lines: [LogLine] = []
+        let res = runJob(target: dir.path, clean: true, approved: list, log: { lines.append($0) }, status: { _ in })
+        XCTAssertFalse(exists("m/a.bak")); XCTAssertFalse(exists("m/Old - Copy/b.nif")); XCTAssertFalse(exists("m/Old - Copy/deep/c.nif"))
+        XCTAssertTrue(exists("m/new.bak"), "fichier apparu après l'analyse")
+        XCTAssertTrue(exists("m/New - Copy/d.nif"), "dossier apparu après l'analyse")
+        XCTAssertTrue(exists("m/Old - Copy/deep/new.nif"), "fichier apparu dans un dossier ciblé")
+        XCTAssertTrue(exists("m/changed.bak"), "fichier remplacé après l'analyse")
+        XCTAssertEqual(res.files, 1); XCTAssertEqual(res.dirs, 0); XCTAssertEqual(res.errors, 0)
+        XCTAssertEqual(res.skipped, 3)  // changed.bak, gone.bak, Old - Copy
+        XCTAssertEqual(res.freed, 310)
+    }
+
+    func testPurgeDoesNotGoThroughALinkAddedAfterTheScan() throws {
+        let outside = fm.temporaryDirectory.appendingPathComponent("fcleaner-out-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: outside) }
+        try file("m/sub/a.bak", 10); try file("m/sub/Old - Copy/b.nif", 10)
+        let list = analyse()
+        // le dossier parent est déplacé hors de la cible et remplacé par un lien vers lui
+        try fm.moveItem(at: dir.appendingPathComponent("m/sub"), to: outside)
+        try fm.createSymbolicLink(atPath: dir.appendingPathComponent("m/sub").path, withDestinationPath: outside.path)
+        let res = runJob(target: dir.path, clean: true, approved: list, log: { _ in }, status: { _ in })
+        XCTAssertTrue(fm.fileExists(atPath: outside.appendingPathComponent("a.bak").path))
+        XCTAssertTrue(fm.fileExists(atPath: outside.appendingPathComponent("Old - Copy/b.nif").path))
+        XCTAssertEqual(res.files + res.dirs, 0)
+    }
+
+    // MARK: Métadonnées Nexus : seulement à la racine d'un mod
+
+    func testNexusMetadataOnlyAtModRoot() throws {
+        for p in ["manifest.json", "Data/manifest.json", "Mod A/collection.json", "mods/Mod B/manifest.json",
+                  "Data/SKSE/Plugins/manifest.json", "Mod A/meshes/x/collection.json", "mods/Mod B/SKSE/manifest.json",
+                  "SKSE/manifest.json", "meshes/collection.json", "Data/SKSE/collection.meta"] { try file(p) }
+        XCTAssertEqual(rels(scan(dir.path).files), ["Data/SKSE/collection.meta", "Data/manifest.json", "Mod A/collection.json",
+                                                    "manifest.json", "mods/Mod B/manifest.json"])
     }
 
     func testCancellationDuringPurgeStopsGracefully() throws {
