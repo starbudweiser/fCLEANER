@@ -186,10 +186,11 @@ final class CleanCoreTests: XCTestCase {
     // MARK: Purge
 
     func testPurgeRemovesFilesThenDirs() throws {
-        try file("m/readme.txt"); try file("m/config.txt"); try file("m/Old - Copy/a.bak"); try file("m/Old - Copy/deep/b.nif")
+        try file("m/readme.txt", 2048); try file("m/config.txt"); try file("m/Old - Copy/a.bak", 100); try file("m/Old - Copy/deep/b.nif", 200)
         var lines: [LogLine] = []
         let res = runJob(target: dir.path, clean: true, log: { lines.append($0) }, status: { _ in })
         XCTAssertEqual(res.files, 1); XCTAssertEqual(res.dirs, 1); XCTAssertEqual(res.errors, 0)
+        XCTAssertEqual(res.freed, 2348)  // place libérée, affichée après la purge
         XCTAssertFalse(fm.fileExists(atPath: dir.appendingPathComponent("m/readme.txt").path))
         XCTAssertFalse(fm.fileExists(atPath: dir.appendingPathComponent("m/Old - Copy").path))
         XCTAssertTrue(fm.fileExists(atPath: dir.appendingPathComponent("m/config.txt").path))

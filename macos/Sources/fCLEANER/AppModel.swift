@@ -142,7 +142,7 @@ final class AppModel {
         } else {
             var p = progressStore.take() ?? JobProgress(phase: .done, fraction: 1)
             p.phase = .done; p.fraction = 1
-            if r.clean { p.files = r.files; p.dirs = r.dirs }
+            if r.clean { p.files = r.files; p.dirs = r.dirs; p.bytes = r.freed }
             progress = p
             duration = max(1, Int(Date().timeIntervalSince(startedAt).rounded()))
         }

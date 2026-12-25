@@ -106,6 +106,7 @@ let translations: [String: [String]] = [
     "{done} / {total} éléments": ["{done} / {total} items", "{done} / {total} elementi", "{done} / {total} elementos"],
     "{files} fichier(s)": ["{files} file(s)", "{files} file", "{files} archivo(s)"],
     "{dirs} dossier(s)": ["{dirs} folder(s)", "{dirs} cartella/e", "{dirs} carpeta(s)"],
+    "{size} libérés": ["{size} freed", "{size} liberati", "{size} liberados"],
     "{size} à récupérer": ["{size} to recover", "{size} da recuperare", "{size} por recuperar"],
     "Durée : {seconds} s": ["Duration: {seconds} s", "Durata: {seconds} s", "Duración: {seconds} s"],
     "Installer les mises à jour automatiquement": ["Install updates automatically", "Installa gli aggiornamenti automaticamente", "Instalar las actualizaciones automáticamente"],

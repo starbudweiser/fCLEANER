@@ -524,6 +524,11 @@
   "{dirs} cartella/e",
   "{dirs} carpeta(s)"
  ],
+ "{size} libérés": [
+  "{size} freed",
+  "{size} liberati",
+  "{size} liberados"
+ ],
  "{size} à récupérer": [
   "{size} to recover",
   "{size} da recuperare",

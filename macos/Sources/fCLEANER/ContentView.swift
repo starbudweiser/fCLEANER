@@ -114,7 +114,7 @@ struct ContentView: View {
                         if p.phase != .counting {
                             Text(L("{files} fichier(s)", ["files": p.files]))
                             Text(L("{dirs} dossier(s)", ["dirs": p.dirs]))
-                            Text(L("{size} à récupérer", ["size": formatSize(p.bytes)]))
+                            Text(L(done && model.progressClean ? "{size} libérés" : "{size} à récupérer", ["size": formatSize(p.bytes)]))
                         }
                         if let d = model.duration { Text(L("Durée : {seconds} s", ["seconds": d])) }
                     }

@@ -21,6 +21,8 @@ public struct JobResult: Equatable, Sendable {
     public var errors: Int
     public var summary: String
     public var cancelled = false
+    /// Taille réellement libérée par une purge (les éléments en échec ne comptent pas).
+    public var freed: Int64 = 0
 }
 
 /// Avancement du travail pour la barre de progression : `fraction` de 0 à 1 (0 pendant le comptage), compteurs en direct.
@@ -83,6 +85,7 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
 
     let nbsp = "\u{00a0}\u{00a0}"
     var deletedFiles = 0, deletedDirs = 0, errors = 0
+    var freed: Int64 = 0
     let items = found.files.count + found.dirs.count
     var handled = 0
     func advance() {
@@ -103,6 +106,7 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
         do {
             try removeFile(item.path)
             deletedFiles += 1
+            freed += item.size
             log([Seg(nbsp), Seg(L("[SUPPRIMÉ]"), .danger), Seg(" \(rel) (\(formatSize(item.size)))")])
         } catch {
             errors += 1
@@ -121,6 +125,7 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
         do {
             try removeTree(item.path)  // un lien symbolique est supprimé seul, jamais sa cible
             deletedDirs += 1
+            freed += item.size
             log([Seg(nbsp), Seg(L("[DOSSIER SUPPRIMÉ]"), .danger), Seg(" \(rel)/")])
         } catch {
             errors += 1
@@ -140,7 +145,7 @@ public func runJob(target: String, clean: Bool, isCancelled: () -> Bool = { fals
         if errors > 0 {
             log([Seg(L("Erreur : {count} élément(s) n'ont pas pu être supprimés. Vérifiez qu'ils ne sont pas ouverts ou protégés.", ["count": errors]), .danger)])
         }
-        return JobResult(clean: true, files: deletedFiles, dirs: deletedDirs, errors: errors, summary: summary)
+        return JobResult(clean: true, files: deletedFiles, dirs: deletedDirs, errors: errors, summary: summary, freed: freed)
     }
     let summary = L("Analyse terminée : {files} fichier(s) et {dirs} dossier(s) à purger.", ["files": found.files.count, "dirs": found.dirs.count])
     log([Seg("✓ \(summary)", .accent)])

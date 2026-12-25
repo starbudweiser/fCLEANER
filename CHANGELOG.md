@@ -2,18 +2,28 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## Unreleased
+
+**English**
+
+- After a purge, the progress panel now shows the space actually freed (it still read "to reclaim").
+
+**Français**
+
+- Après une purge, le panneau de progression indique la place réellement libérée (il affichait encore « à récupérer »).
+
 ## 2.1.1
 
 **English**
 
-- Automatic updates are now installed on their own (new "Install updates automatically" setting in the app menu, on by default). The About window shows its state.
+- Automatic updates are now installed on their own (new "Install updates automatically" setting in the Settings window, on by default). The About window shows its state.
 - The title bar is now part of the interface: one band with the window buttons and the centred app logo, no more double bar.
 - New Settings window (⌘,): theme (light, dark, auto), interface size (90 to 150 %, ⌥ +, ⌥ −, ⌥ 0), highly legible font and text size.
 - Larger progress bar, and a 36 pt percentage centred next to it. Description text is justified.
 
 **Français**
 
-- Les mises à jour s'installent désormais toutes seules (nouveau réglage « Installer les mises à jour automatiquement » dans le menu de l'appli, activé par défaut). La fenêtre À propos en indique l'état.
+- Les mises à jour s'installent désormais toutes seules (nouveau réglage « Installer les mises à jour automatiquement » dans la fenêtre Réglages, activé par défaut). La fenêtre À propos en indique l'état.
 - La barre de titre est intégrée à l'interface : un seul bandeau avec les boutons de fenêtre et le logo centré, plus de double barre.
 - Nouvelle fenêtre Réglages (⌘,) : thème (clair, sombre, auto), taille de l'interface (90 à 150 %, ⌥ +, ⌥ −, ⌥ 0), police très lisible et taille du texte.
 - Barre de progression plus épaisse, pourcentage de 36 pt centré à côté. Texte de description justifié.
